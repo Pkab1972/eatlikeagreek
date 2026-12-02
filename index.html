@@ -69,6 +69,7 @@ h2{font-size:clamp(32px,8vw,42px);font-weight:800;margin:40px 0 18px;line-height
 .lgrid{display:grid;gap:14px;margin-top:12px}
 .lcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lcard .pic{height:150px}.lcard .pic>svg{filter:saturate(.9)}
+.lk2{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--orange);margin-inline-end:8px;vertical-align:middle}
 .lockb{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(42,10,28,.85);color:#fff;display:grid;place-items:center}
 .lbody{padding:14px 16px 16px;display:grid;gap:6px}
 .lact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
@@ -2462,42 +2463,6 @@ var qrcode = function() {
 </script>
 <script>
 {
-const DISH=(()=>{
-  let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
-  const dots=(n,cx,cy,r,col,sz,s)=>{seed=s;let o='';for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*r;o+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" r="${(sz*(0.6+rnd()*0.8)).toFixed(1)}" fill="${col}"/>`}return o};
-  const lemon=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-17 0a17 17 0 0 1 34 0Z" fill="#F2C230"/><path d="M-13 0a13 13 0 0 1 26 0Z" fill="#FBE27A"/><path d="M0 0V-12M0 0L-9-8M0 0L9-8" stroke="#F2C230" stroke-width="1.6"/></g>`;
-  const herbs=s=>dots(14,200,112,62,'#4F7A2A',2.2,s)+dots(8,200,112,58,'#7FA845',1.6,s+7);
-  const wrap=(inner,bg)=>`<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="400" height="220" fill="${bg||'#7A4B31'}"/>
-<g opacity=".18" stroke="#2A160C" stroke-width="2"><path d="M0 44H400M0 98H400M0 152H400M0 206H400"/></g>
-<g opacity=".08" fill="#fff"><path d="M0 0H400V44H0Z"/><path d="M0 98H400V152H0Z"/></g>
-<ellipse cx="206" cy="124" rx="100" ry="96" fill="#000" opacity=".28"/>
-<circle cx="200" cy="112" r="96" fill="#FFFFFF"/><circle cx="200" cy="112" r="96" fill="none" stroke="#E9E1D6" stroke-width="2"/>
-<circle cx="200" cy="112" r="76" fill="#FAF5EE"/>${inner}</svg>`;
-  const chop=(a)=>`<g transform="translate(200 112) rotate(${a}) translate(-30 0) scale(.85)"><rect x="24" y="-5" width="40" height="10" rx="5" fill="#F3E9DA"/><rect x="24" y="-5" width="40" height="4" rx="2" fill="#fff" opacity=".6"/><ellipse rx="32" ry="21" fill="#6E3518"/><ellipse rx="26" ry="16" fill="#A3572D"/><path d="M-16-7l30 12M-20 3l24 9M-8-13l24 10" stroke="#5A2A12" stroke-width="3" stroke-linecap="round"/></g>`;
-  const shrimp=(x,y,r,c1,c2)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-18 4C-18-14 14-16 18 0C20 8 12 14 6 10" fill="none" stroke="${c1}" stroke-width="11" stroke-linecap="round"/><path d="M-12-4l3 6M-4-9l2 7M5-9l0 7M12-4l-3 6" stroke="${c2}" stroke-width="1.8" stroke-linecap="round"/><path d="M6 10l-6 6 10 2Z" fill="${c1}"/></g>`;
-  const D={
-    chops:()=>wrap(chop(-40)+chop(10)+chop(60)+lemon(150,70,-30)+herbs(3),'#7A4B31'),
-    couscous:()=>wrap(`<circle cx="200" cy="112" r="62" fill="#E6BE62"/>`+dots(140,200,112,58,'#C99A3C',1.6,11)+dots(60,200,112,56,'#F3D88E',1.4,13)+
-      [[180,95],[214,100],[196,128],[226,126],[172,124]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*37})"><rect x="-13" y="-10" width="26" height="20" rx="7" fill="#6B3418"/><rect x="-9" y="-7" width="14" height="6" rx="3" fill="#94512A"/></g>`).join('')+herbs(5),'#8A5A3A'),
-    pie:()=>wrap([[176,98,-12],[222,104,14],[198,138,-4]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="#C98A2E"/><rect x="-32" y="-24" width="64" height="40" rx="6" fill="#E3AE52"/><path d="M-26-12q8-6 16 0t16 0 16 0M-26 0q8-6 16 0t16 0 16 0" stroke="#C07F2C" stroke-width="2.4" fill="none"/>${dots(6,0,-6,24,'#F6D38A',1.5,x)}</g>`).join(''),'#6E4630'),
-    saganaki:()=>wrap(`<circle cx="200" cy="112" r="64" fill="#B8361F"/><circle cx="200" cy="112" r="56" fill="#CC4A2C"/>`+dots(30,200,112,50,'#E0673F',3,21)+
-      shrimp(176,96,-20,'#F2A07E','#D9785A')+shrimp(222,100,40,'#F2A07E','#D9785A')+shrimp(198,136,170,'#F2A07E','#D9785A')+shrimp(230,132,110,'#F2A07E','#D9785A')+
-      [[188,118],[212,120],[200,96],[178,132],[222,90]].map(([x,y])=>`<rect x="${x-6}" y="${y-5}" width="12" height="10" rx="2" fill="#FBF8F1"/>`).join('')+herbs(9),'#7A4B31'),
-    carpaccio:()=>wrap(Array.from({length:9},(_,i)=>`<ellipse cx="200" cy="74" rx="17" ry="34" fill="${i%2?'#B23A4A':'#C24A57'}" opacity=".95" transform="rotate(${i*40} 200 112)"/>`).join('')+
-      dots(22,200,112,60,'#8FA33A',2.6,31)+dots(10,200,112,55,'#3E5A1E',2,37)+`<circle cx="200" cy="112" r="14" fill="#F1E6C8"/>`+lemon(246,62,40),'#5E3B2A'),
-    cod:()=>wrap(`<circle cx="200" cy="112" r="64" fill="#A93A22"/><circle cx="200" cy="112" r="57" fill="#C24D2C"/>`+dots(24,200,112,52,'#D96A40',3,41)+
-      [[184,100,-10],[218,112,20],[194,132,5]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-22" y="-15" width="44" height="30" rx="10" fill="#F7F1E7"/><path d="M-12-15v30M0-15v30M12-15v30" stroke="#E4D8C6" stroke-width="2"/></g>`).join('')+
-      [[230,88],[170,128],[222,140]].map(([x,y])=>`<rect x="${x-9}" y="${y-8}" width="18" height="16" rx="4" fill="#E9B94C"/>`).join('')+herbs(43),'#6E4630'),
-    octopus:()=>wrap([0,120,240].map(a=>`<g transform="rotate(${a} 200 112)"><path d="M200 112C200 70 250 62 252 92C254 112 232 116 226 104" fill="none" stroke="#7E2C3E" stroke-width="16" stroke-linecap="round"/><path d="M200 112C200 70 250 62 252 92C254 112 232 116 226 104" fill="none" stroke="#9E3E52" stroke-width="9" stroke-linecap="round"/>${[[214,78],[232,72],[246,84],[244,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#E7A9B5"/>`).join('')}<path d="M206 88l8 6M222 74l6 8" stroke="#3A1018" stroke-width="2.4" stroke-linecap="round"/></g>`).join('')+lemon(160,148,200)+herbs(51),'#4F6E83'),
-    skewers:()=>wrap([-26,0,26].map(dy=>`<g transform="translate(200 ${112+dy}) rotate(-14)"><path d="M-80 0H80" stroke="#C9A36B" stroke-width="4" stroke-linecap="round"/>${[-52,-26,0,26,52].map((x,i)=>`<rect x="${x-11}" y="-11" width="22" height="22" rx="6" fill="${i%2?'#6B3418':'#7E3F1E'}"/><path d="M${x-6} -4l10 6" stroke="#4A2410" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</g>`).join('')+`<path d="M150 160l40-14 6 20Z" fill="#E8C98A"/>`+herbs(61),'#7A4B31'),
-    dumplings:()=>wrap([[176,98,-20],[222,96,25],[168,132,10],[214,134,-10],[196,116,0]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-24 6C-24-14 24-14 24 6Z" fill="#F6EEDF"/><path d="M-24 6H24" stroke="#E1D3BD" stroke-width="3"/><path d="M-14-6l2 8M-5-9l1 9M5-9l-1 9M14-6l-2 8" stroke="#DCCBB0" stroke-width="2" stroke-linecap="round"/></g>`).join('')+
-      `<circle cx="252" cy="70" r="16" fill="#3A2416"/><circle cx="252" cy="70" r="12" fill="#5A3622"/>`+dots(12,200,112,58,'#5E9A3A',2.4,71),'#2E4A3E'),
-    langoustine:()=>wrap([[-20,-14],[20,12]].map(([r,dy])=>`<g transform="translate(200 ${112+dy}) rotate(${r})"><path d="M-46 0c0-10 50-12 62 0c-12 12-62 10-62 0Z" fill="#E0522A"/>${[-34,-22,-10,2].map(x=>`<path d="M${x} -9v18" stroke="#B83A1C" stroke-width="2"/>`).join('')}<path d="M16 0l14-8M16 0l14 8" stroke="#E0522A" stroke-width="4"/><path d="M28-8l34-18M28 8l34 18" stroke="#E86A3E" stroke-width="4" stroke-linecap="round"/><path d="M-46 0l-12-8v16Z" fill="#C8401E"/><path d="M30-4l46-30M30 4l46 30" stroke="#E86A3E" stroke-width="1.2"/></g>`).join('')+lemon(158,150,190)+herbs(81),'#4F6E83'),
-    friedshrimp:()=>wrap([[176,92,-30],[214,90,20],[236,118,80],[220,146,140],[182,146,200],[164,118,250],[200,118,10]].map(([x,y,r])=>shrimp(x,y,r,'#D9973A','#B8752A')).join('')+dots(30,200,116,54,'#F0C46A',1.4,91)+lemon(244,66,30)+herbs(93),'#4F6E83')
-  };
-  const cache={};return k=>cache[k]||(cache[k]=D[k]());
-})();
 
 const L = {
   en:{tag:"Where Athenians really eat",title:"Eat like a real Greek",sub:"Hand-picked places locals actually go to. No tourist traps, no paid listings.",s1:"Scan the code",s2:"Pay €1.99 — 5 days access",s3:"New picks every 2 days",refresh:"Every 2 days our team revisits, researches and re-ranks the list — so you only get the real gems.",cta:"Unlock the list · €1.99",demo:"Demo — no real payment",listTitle:"Your list",unlocked:"Unlocked · 5 days left",next:"Next refresh in 2 days",order:"Must try",preview:"Preview",lockedMore:"+ 14 more places after unlock",tg:"Get it on Telegram too",cats:["Taverna","Souvlaki","Bakery","Meze & ouzo"]},
@@ -2595,7 +2560,7 @@ const el=()=>lang==='el';
 const TY=s=>(TYPES[lang]||TYPES.en)[s.ty];
 const maps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.q);
 function card(s,t,free){
-  return `<article class="card${free?' free':''}"><div class="pic">${DISH(s.d)}</div>
+  return `<article class="card${free?' free':''}">
   <div class="cbody"><div class="row"><span class="cat">${free?t.free:TY(s)}</span>${sc(s.r)}</div>
   <span class="cname">${s.name}</span>${el()?'':`<span class="latin">${s.latin}</span>`}
   <span class="meta">${el()?s.areaEl:s.area}</span>
@@ -2606,8 +2571,8 @@ const BASE=location.href.split('#')[0];
 const qrSvg=txt=>{try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:3,margin:2,scalable:true,alt:'QR'})}catch(e){return ''}};
 const qrBox=(id,t)=>`<div class="qr">${qrSvg(BASE+'#buy-'+id)}<span>${t.scan}</span></div>`;
 function lcard(s,t){
-  return `<article class="lcard" id="shop-${s.id}"><div class="pic">${DISH(s.d)}<span class="lockb">${LOCK}</span></div>
-  <div class="lbody"><div class="row"><span class="ltype">${TY(s)}</span>${sc(s.r)}</div>
+  return `<article class="lcard" id="shop-${s.id}">
+  <div class="lbody"><div class="row"><span class="ltype"><span class="lk2">${LOCK}</span>${TY(s)}</span>${sc(s.r)}</div>
   <span class="ldish"><b>${t.eat}</b> ${el()?s.dishEl:s.dish}</span>
   <div class="lact"><button class="open1" type="button" data-id="${s.id}">${t.open1}</button>${qrBox(s.id,t)}</div></div></article>`;
 }
