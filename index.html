@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eat Like a Greek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@700;800&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, confident, editorial — a friend's personal food guide
    IDEA: the cover of a modern food magazine about Athens
@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#FBF6F1,#170812);--card:light-dark(#FFFFFF,#24101C);--ink:light-dark(#2A0A1C,#F6ECEF);--mut:light-dark(#6E5A62,#C3AEB6);--line:light-dark(#EEE2DA,#3A2130);--wine:#2A0A1C;--orange:#C2410C;--orangeDk:#A8370A;--peach:light-dark(#FCE9DD,#3A1D17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans','Noto Sans Hebrew','Noto Sans Arabic',system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
 h1,h2,h3,p{margin:0}
 .serif{font-family:'Noto Serif Display',Georgia,serif}
 .hide{display:none!important}
@@ -92,6 +92,8 @@ h2{font-size:clamp(32px,8vw,42px);font-weight:800;margin:40px 0 18px;line-height
 .ltype{display:block;font-weight:700;color:var(--ink);font-size:15px}
 .ldish{display:block;font-size:14px;margin:2px 0 4px}.ldish b{color:var(--orange);font-weight:700}
 .locked li{align-items:center}
+[dir=rtl] .heroTxt{direction:ltr}[dir=rtl] .heroTxt>div{direction:rtl;text-align:right}
+[dir=rtl] .uline{justify-self:start}
 .oneHint{margin:26px 0 0;font-weight:600}
 .open1{min-height:44px;border-radius:10px;border:1.5px solid var(--orange);background:transparent;color:var(--orange);font:700 14px 'Noto Sans',sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap}
 .open1:hover{background:var(--orange);color:#fff}
@@ -2556,7 +2558,13 @@ nl:["Taverna","Modern Grieks","Meze-café","Visrestaurant","Ouzeri","Grillhuis",
 pt:["Taberna","Grego moderno","Café de mezze","Taberna de peixe","Ouzeri","Churrasqueira","Asiático-grego"],
 zh:["小酒馆","现代希腊菜","小菜咖啡馆","海鲜小馆","茴香酒馆","烧烤店","亚洲希腊融合菜"],
 ja:["タベルナ","モダンギリシャ料理","メゼのカフェ","魚料理のタベルナ","ウゼリ","グリル","アジアン×ギリシャ"]};
-const LANGS=[["en","EN"],["el","ΕΛ"],["de","DE"],["fr","FR"],["it","IT"],["es","ES"],["nl","NL"],["pt","PT"],["zh","中文"],["ja","日本語"]];
+const RTL={
+he:{title2:"אכלו איפה שהאתונאים אוכלים",sub2:"לאן ללכת ומה להזמין באתונה.",cta2:"פתחו את המדריך",allAccess:"כל המקומות · 5 ימים",demo:"הדגמה — ללא תשלום אמיתי",trust:"אני בוחר באופן אישי כל מקום — אף אחד מהם לא משלם לי.",monthly:"הרשימה נבדקת ומתעדכנת בכל חודש",taste:"טעימה ראשונה",orOne:"או פתחו מקום אחד בלבד:",unlocked:"נפתח · נותרו 5 ימים",dl:"הורידו את הרשימה",dlNote:"נשמר בטלפון — עובד גם בלי אינטרנט",listTitle:"הרשימה שלכם",tg:"זמין גם בטלגרם",free:"המלצה חינם",eat:"כאן תאכלו:",go:"סעו לשם",open1:"פתחו · 0.99 €",scan:"סרקו לתשלום"},
+ar:{title2:"كُل حيث يأكل أهل أثينا",sub2:"إلى أين تذهب وماذا تطلب في أثينا.",cta2:"افتح الدليل",allAccess:"كل الأماكن · 5 أيام",demo:"تجريبي — بدون دفع حقيقي",trust:"أختار كل مكان بنفسي — ولا يدفع لي أيٌّ منها.",monthly:"تُراجَع القائمة وتُحدَّث كل شهر",taste:"تذوّق أولاً",orOne:"أو افتح مكاناً واحداً فقط:",unlocked:"تم الفتح · متبقٍ 5 أيام",dl:"حمّل القائمة",dlNote:"محفوظة على هاتفك — تعمل دون إنترنت",listTitle:"قائمتك",tg:"متوفر أيضاً على تيليغرام",free:"اقتراح مجاني",eat:"كُل هنا:",go:"اذهب إلى هناك",open1:"افتح · 0.99 €",scan:"امسح للدفع"}};
+Object.keys(RTL).forEach(k=>{L[k]=Object.assign({},L.en,RTL[k])});
+TYPES.he=["טברנה","מטבח יווני מודרני","קפנייו ומזה","טברנת דגים","אוזרי","גריל","אסייתי-יווני"];
+TYPES.ar=["تافيرنا","مطبخ يوناني حديث","مقهى مازة","تافيرنا أسماك","أوزيري","مشويات","آسيوي-يوناني"];
+const LANGS=[["en","EN"],["el","ΕΛ"],["de","DE"],["fr","FR"],["it","IT"],["es","ES"],["nl","NL"],["pt","PT"],["zh","中文"],["ja","日本語"],["he","עברית"],["ar","العربية"]];
 // r: η βαθμολογία σου (1-10) — συμπληρώνεται όταν τη στείλεις
 const SHOPS=[
  {id:2,name:"Το Ρίνι",latin:"To Rini",d:"couscous",ty:1,areaEl:"Δίπλα στο Αρχαιολογικό Μουσείο",area:"Next to the Archaeological Museum",dishEl:"Κατσικάκι με κους κους",dish:"Goat with couscous",q:"Το Ρίνι Ρεθύμνου 8 Αθήνα",r:4.8,scan:"スキャンして支払う"},
@@ -2610,7 +2618,7 @@ function download(){
   (async()=>{try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:'eat-like-a-greek.txt',data:txt});msg.classList.remove('hide')}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='eat-like-a-greek.txt';document.body.appendChild(a);a.click();a.remove();msg.classList.remove('hide')}}catch(e){}})();
 }
 function render(){
-  const t=L[lang];document.documentElement.lang=lang;sel.value=lang;
+  const t=L[lang];document.documentElement.lang=lang;document.documentElement.dir=(lang==='he'||lang==='ar')?'rtl':'ltr';sel.value=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
   document.getElementById('freeCard').innerHTML=card(SHOPS[0],t,true);
   const rest=SHOPS.slice(1);
