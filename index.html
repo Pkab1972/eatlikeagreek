@@ -209,6 +209,11 @@ body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(img
 
 .lbody,.cbody{background:rgba(255,255,255,.6)}
 .phl{white-space:normal;max-width:calc(100% - 14px);text-align:center;line-height:1.2;top:8px;bottom:auto}
+
+/* v7: page background = soft mosaic of the dishes under a warm veil */
+body::before{background:linear-gradient(180deg,rgba(255,244,232,.62),rgba(255,236,222,.70)),url(img/bg.jpg?v=1796331264) center/cover!important;filter:none!important;opacity:1!important;inset:0!important}
+body{background:transparent}
+html{background:#FFF4E8}
 </style>
 </head>
 <body>
@@ -2607,7 +2612,7 @@ const BASE=location.origin+location.pathname;
 const buyUrl=id=>CFG.demo?location.href.split('#')[0]+'#buy-'+id:BASE+'?buy='+id+'&lang='+lang;
 const qrSvg=txt=>{try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:3,margin:2,scalable:true,alt:'QR'})}catch(e){return ''}};
 const qrBox=id=>`<div class="qr">${qrSvg(buyUrl(id))}<span>${esc(T('scan'))}</span></div>`;
-const PHOTOS={"6":"img/6.jpg?v=1796309513","14":"img/14.jpg?v=1796309828","9":"img/9.jpg?v=1796330597","12":"img/12.jpg?v=1796330597","15":"img/15.jpg?v=1796309828","13":"img/13.jpg?v=1796330597","10":"img/10.jpg?v=1796330597","5":"img/5.jpg?v=1796330597","1":"img/1.jpg?v=1796309513","16":"img/16.jpg?v=1796309513","11":"img/11.jpg?v=1796330597","7":"img/7.jpg?v=1796309513","2":"img/2.jpg?v=1796309513","3":"img/3.jpg?v=1796309513","4":"img/4.jpg?v=1796309513","8":"img/8.jpg?v=1796309513"};
+const PHOTOS={"6":"img/6.jpg?v=1796331249","14":"img/14.jpg?v=1796331250","9":"img/9.jpg?v=1796331249","12":"img/12.jpg?v=1796331249","15":"img/15.jpg?v=1796331250","13":"img/13.jpg?v=1796331249","10":"img/10.jpg?v=1796331249","5":"img/5.jpg?v=1796331249","1":"img/1.jpg?v=1796331248","16":"img/16.jpg?v=1796331248","11":"img/11.jpg?v=1796331249","7":"img/7.jpg?v=1796331264","2":"img/2.jpg?v=1796331248","3":"img/3.jpg?v=1796309513","4":"img/4.jpg?v=1796331249","8":"img/8.jpg?v=1796309513"};
 const PHL={"el": "Ενδεικτική φωτογραφία", "en": "Indicative photo", "de": "Beispielfoto", "fr": "Photo indicative", "it": "Foto indicativa", "es": "Foto orientativa", "nl": "Voorbeeldfoto", "pt": "Foto ilustrativa", "zh": "示意图片", "ja": "イメージ写真", "he": "תמונה להמחשה", "ar": "صورة توضيحية"};
 const PH=s=>PHOTOS[s.id]?`<span class="cbg" style="background-image:url('${PHOTOS[s.id]}')"></span><div class="phw"><img class="ph" src="${PHOTOS[s.id]}" alt="" loading="lazy"><span class="phl">${esc(PHL[lang]||PHL.en)}</span></div>`:'';
 function card(s,p,free){
