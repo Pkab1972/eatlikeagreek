@@ -65,6 +65,7 @@ h2{font-size:clamp(32px,8vw,42px);font-weight:800;margin:40px 0 18px;line-height
 :root[data-theme=dark] .go{background:#5A1E3C}
 .lgrid{display:grid;gap:14px;margin-top:12px}
 @media(min-width:640px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.phw{position:relative}.ph{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;background:var(--peach)}.phl{position:absolute;inset-inline-end:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
 .lcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lk2{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--orange);margin-inline-end:8px;vertical-align:middle}
 .lbody{padding:14px 16px 16px;display:grid;gap:6px}
@@ -2484,15 +2485,18 @@ const BASE=location.origin+location.pathname;
 const buyUrl=id=>CFG.demo?location.href.split('#')[0]+'#buy-'+id:BASE+'?buy='+id+'&lang='+lang;
 const qrSvg=txt=>{try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:3,margin:2,scalable:true,alt:'QR'})}catch(e){return ''}};
 const qrBox=id=>`<div class="qr">${qrSvg(buyUrl(id))}<span>${esc(T('scan'))}</span></div>`;
+const PHOTOS={"6":"img/6.jpg","14":"img/14.jpg","9":"img/9.jpg","12":"img/12.jpg","15":"img/15.jpg","13":"img/13.jpg","10":"img/10.jpg","5":"img/5.jpg","1":"img/1.jpg","16":"img/16.jpg","11":"img/11.jpg","7":"img/7.jpg","2":"img/2.jpg","3":"img/3.jpg","4":"img/4.jpg","8":"img/8.jpg"};
+const PHL={"el": "Ενδεικτική φωτογραφία", "en": "Indicative photo", "de": "Beispielfoto", "fr": "Photo indicative", "it": "Foto indicativa", "es": "Foto orientativa", "nl": "Voorbeeldfoto", "pt": "Foto ilustrativa", "zh": "示意图片", "ja": "イメージ写真", "he": "תמונה להמחשה", "ar": "صورة توضيحية"};
+const PH=s=>PHOTOS[s.id]?`<div class="phw"><img class="ph" src="${PHOTOS[s.id]}" alt="" loading="lazy"><span class="phl">${esc(PHL[lang]||PHL.en)}</span></div>`:'';
 function card(s,p,free){
-  return `<article class="card${free?' free':''}"><div class="cbody"><div class="row"><span class="cat">${esc(free?T('free'):TY(s))}</span>${sc(s.r)}</div>
+  return `<article class="card${free?' free':''}">${PH(s)}<div class="cbody"><div class="row"><span class="cat">${esc(free?T('free'):TY(s))}</span>${sc(s.r)}</div>
   <span class="cname">${esc(p.name)}</span>${isEl()?'':`<span class="latin">${esc(p.latin)}</span>`}
   <span class="meta">${esc(isEl()?p.area_el:p.area)}</span>
   <span class="eat"><b>${esc(T('eat'))}</b> ${esc(DI(s))}</span>${NO(s)}
   <a class="go" href="${maps(p)}" target="_blank" rel="noopener">${PIN}${esc(T('go'))}</a></div></article>`;
 }
 function lcard(s){
-  return `<article class="lcard" id="shop-${s.id}"><div class="lbody"><div class="row"><span class="ltype"><span class="lk2">${LOCK}</span>${esc(TY(s))}</span>${sc(s.r)}</div>
+  return `<article class="lcard" id="shop-${s.id}">${PH(s)}<div class="lbody"><div class="row"><span class="ltype"><span class="lk2">${LOCK}</span>${esc(TY(s))}</span>${sc(s.r)}</div>
   <span class="ldish"><b>${esc(T('eat'))}</b> ${esc(DI(s))}</span>${NO(s)}
   <div class="lact"><button class="open1" type="button" data-id="${s.id}">${esc(T('open1'))}</button>${qrBox(s.id)}</div></div></article>`;
 }
