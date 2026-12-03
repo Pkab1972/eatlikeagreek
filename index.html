@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eat Like a Greek</title>
+<title>Eat Like a Greek — Athens</title>
+<meta name="description" content="Where Athenians really eat: hand-picked tavernas, ouzeris and fish places in Athens, with the dish to order at each. 12 languages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@700;800&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, confident, editorial — a friend's personal food guide
+/* VOICE: warm, confident, editorial — a local friend's food guide
    IDEA: the cover of a modern food magazine about Athens
-   PICTURE: evening taverna photo with the Acropolis, dish photo for the free pick
+   PICTURE: evening taverna photo with the Acropolis
    COLOUR and TYPE: deep wine #2A0A1C, burnt orange #C2410C, warm cream; Noto Serif Display + Noto Sans
-   LAYOUT: wine bar, photo cover with serif title, price line, one big button, trust card, taste section */
+   LAYOUT: wine bar, photo cover, price line, one big button, taste list, about, sticky buy bar */
 :root{color-scheme:light dark;--bg:light-dark(#FBF6F1,#170812);--card:light-dark(#FFFFFF,#24101C);--ink:light-dark(#2A0A1C,#F6ECEF);--mut:light-dark(#6E5A62,#C3AEB6);--line:light-dark(#EEE2DA,#3A2130);--wine:#2A0A1C;--orange:#C2410C;--orangeDk:#A8370A;--peach:light-dark(#FCE9DD,#3A1D17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,6 +34,7 @@ select option{color:#2A0A1C}
 h1{font-size:clamp(34px,9vw,56px);line-height:1.02;font-weight:800;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.4)}
 .uline{width:64px;height:5px;border-radius:3px;background:var(--orange)}
 .sub{font-size:clamp(15px,3.6vw,18px);opacity:.92}
+[dir=rtl] .heroTxt{direction:ltr}[dir=rtl] .heroTxt>div{direction:rtl;text-align:right}[dir=rtl] .uline{justify-self:start}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 .price{display:flex;align-items:center;justify-content:center;gap:22px;padding:26px 0 18px}
 .amt{font:800 clamp(48px,13vw,64px)/1 'Noto Serif Display',Georgia,serif;letter-spacing:-1px;white-space:nowrap}
@@ -40,7 +42,8 @@ h1{font-size:clamp(34px,9vw,56px);line-height:1.02;font-weight:800;text-wrap:bal
 .acc{font-size:clamp(17px,4.2vw,21px);font-weight:500}
 .btn{width:100%;min-height:62px;border:0;border-radius:14px;background:var(--orange);color:#fff;font:700 clamp(19px,4.8vw,24px) 'Noto Sans',sans-serif;cursor:pointer;transition:background .15s,transform .15s}
 .btn:hover{background:var(--orangeDk)}.btn:active{transform:scale(.98)}
-.btn:focus-visible,select:focus-visible,a:focus-visible,.link:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn:focus-visible,select:focus-visible,a:focus-visible,.link:focus-visible,.open1:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}
 .demo{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
 .trust{margin-top:18px;background:var(--peach);border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:18px}
 .trust svg{flex:none}
@@ -48,61 +51,46 @@ h1{font-size:clamp(34px,9vw,56px);line-height:1.02;font-weight:800;text-wrap:bal
 .trust p{font-size:clamp(16px,4vw,19px);font-weight:600;line-height:1.35}
 .fresh{text-align:center;font-size:17px;margin-top:20px}
 h2{font-size:clamp(32px,8vw,42px);font-weight:800;margin:40px 0 18px;line-height:1.05}
-.freeCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.freeCard img{width:100%;height:100%;object-fit:cover;display:block;min-height:160px}
-.fcTxt{padding:18px;display:grid;gap:10px;align-content:center}
-.badge{background:var(--orange);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;width:fit-content;white-space:nowrap}
-.fcTxt h3{font-size:clamp(18px,4.4vw,22px);font-weight:700;line-height:1.25}
-.score{font:800 18px 'Noto Serif Display',Georgia,serif;white-space:nowrap}.score small{font:500 12px 'Noto Sans',sans-serif;color:var(--mut)}
-.map{display:inline-flex;align-items:center;gap:6px;color:var(--orange);font-weight:700;text-decoration:none;min-height:44px}
-.locked{list-style:none;margin:16px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.locked li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.locked li:last-child{border-bottom:0}
-.lk{width:38px;height:38px;border-radius:50%;background:var(--peach);color:var(--orange);display:grid;place-items:center;flex:none;font-weight:800}
-.txt{flex:1;color:var(--mut);font-size:15px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:4px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cat{color:var(--orange);font-size:13px;font-weight:700}
 .meta{color:var(--mut);font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
-.pic{position:relative;height:170px;overflow:hidden;background:#7A4B31}.pic>svg{display:block;width:100%;height:100%}
-.lgrid{display:grid;gap:14px;margin-top:12px}
-.lcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.lcard .pic{height:150px}.lcard .pic>svg{filter:saturate(.9)}
-.lk2{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--orange);margin-inline-end:8px;vertical-align:middle}
-.lockb{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(42,10,28,.85);color:#fff;display:grid;place-items:center}
-.lbody{padding:14px 16px 16px;display:grid;gap:6px}
-.lact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
-.qr{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);max-width:130px}
-.qr svg{width:64px;height:64px;flex:none;background:#fff;border-radius:6px;padding:2px}
-.pkgqr{display:flex;justify-content:center;margin-top:12px}.pkgqr .qr{max-width:200px}.pkgqr .qr svg{width:84px;height:84px}
-@media(min-width:640px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card.free{border:2px solid var(--orange)}
-
 .cbody{padding:16px;display:grid;gap:4px}
 .cname{font-size:20px;font-weight:700;line-height:1.2}
 .latin{font-size:13px;color:var(--mut)}
 .eat{font-size:16px;margin-top:4px}.eat b{color:var(--orange)}
+.note{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:flex-start}
 .go{margin-top:8px;min-height:46px;border-radius:12px;background:var(--wine);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;padding:0 16px;width:fit-content}
 :root[data-theme=dark] .go{background:#5A1E3C}
+.lgrid{display:grid;gap:14px;margin-top:12px}
+@media(min-width:640px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lk2{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--orange);margin-inline-end:8px;vertical-align:middle}
+.lbody{padding:14px 16px 16px;display:grid;gap:6px}
+.lact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.ltype{display:block;font-weight:700;color:var(--ink);font-size:15px}
+.ldish{display:block;font-size:14px;margin:2px 0 4px}.ldish b{color:var(--orange);font-weight:700}
+.qr{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);max-width:130px}
+.qr svg{width:64px;height:64px;flex:none;background:#fff;border-radius:6px;padding:2px}
+.pkgqr{display:flex;justify-content:center;margin-top:12px}.pkgqr .qr{max-width:200px}.pkgqr .qr svg{width:84px;height:84px}
 .stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:15px}
 .stars b{font-weight:700;color:var(--ink)}
 .stars.none{color:var(--mut);font-size:14px}
 .sbar{position:relative;display:inline-block;color:light-dark(#E7DCD3,#3A2A33);letter-spacing:1px;font-size:15px;line-height:1}
-.sfill{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#E8A317}
-.ltype{display:block;font-weight:700;color:var(--ink);font-size:15px}
-.ldish{display:block;font-size:14px;margin:2px 0 4px}.ldish b{color:var(--orange);font-weight:700}
-.locked li{align-items:center}
-[dir=rtl] .heroTxt{direction:ltr}[dir=rtl] .heroTxt>div{direction:rtl;text-align:right}
-[dir=rtl] .uline{justify-self:start}
+.sfill{position:absolute;inset-inline-start:0;top:0;overflow:hidden;white-space:nowrap;color:#E8A317}
 .oneHint{margin:26px 0 0;font-weight:600}
 .open1{min-height:44px;border-radius:10px;border:1.5px solid var(--orange);background:transparent;color:var(--orange);font:700 14px 'Noto Sans',sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap}
 .open1:hover{background:var(--orange);color:#fff}
-.ok{display:flex;align-items:center;gap:10px;font-weight:700;color:#15803D;padding-top:24px}
-.btn.dl{background:var(--wine);margin-top:14px}
+.status{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px}
+.ok{display:flex;align-items:center;gap:10px;font-weight:700;color:#15803D}
+.btn.dl{background:var(--wine)}
 :root[data-theme=dark] .btn.dl{background:#5A1E3C}
-.link{background:none;border:0;color:var(--mut);text-decoration:underline;font:14px 'Noto Sans',sans-serif;cursor:pointer;min-height:44px}
-.small{font-size:14px;color:var(--mut);margin-top:18px}
+.about{margin-top:44px;display:grid;gap:14px}
+.about section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.about h3{font:800 22px/1.2 'Noto Serif Display',Georgia,serif;margin-bottom:8px}
+.about p{font-size:16px;line-height:1.6;max-width:62ch}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--wine);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);text-align:center;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 footer{padding:30px 0;color:var(--mut);font-size:13px;display:grid;gap:6px}
 .tg{display:inline-flex;align-items:center;gap:8px;color:#229ED9;font-weight:700;text-decoration:none;min-height:44px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
@@ -125,32 +113,34 @@ footer{padding:30px 0;color:var(--mut);font-size:13px;display:grid;gap:6px}
 </section>
 
 <main class="wrap">
-  <div id="home">
-    <div class="price"><span class="amt">1,99 €</span><span class="sep"></span><span class="acc" data-t="allAccess"></span></div>
+  <div id="buyBox">
+    <div class="price"><span class="amt">2,99 €</span><span class="sep"></span><span class="acc" data-t="allAccess"></span></div>
     <button class="btn" id="unlock" type="button" data-t="cta2"></button>
-    <p class="demo" data-t="demo"></p>
+    <p class="demo hide" id="demoNote" data-t="demo"></p>
     <div class="pkgqr" id="pkgQR"></div>
-    <div class="trust">
-      <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 28c-4.4 0-8-3.4-8-7.6 0-4 3.2-7.4 7.4-7.6C14.6 9 18.9 6 24 6s9.4 3 10.6 6.8c4.2.2 7.4 3.6 7.4 7.6 0 4.2-3.6 7.6-8 7.6"/><path d="M14 24v18h20V24M14 36h20"/></svg>
-      <span class="bar"></span>
-      <p data-t="trust"></p>
-    </div>
-    <p class="fresh" data-t="monthly"></p>
-    <h2 class="serif" data-t="taste"></h2>
-    <div id="freeCard"></div>
-    <div id="openedList"></div>
-    <p class="oneHint" data-t="orOne"></p>
-    <div class="lgrid" id="lockedList"></div>
   </div>
 
-  <div id="paid" class="hide">
-    <div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span data-t="unlocked"></span></div>
-    <p class="meta" style="margin-top:4px" data-t="monthly"></p>
+  <div id="statusBox" class="status hide">
+    <div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span id="untilTxt"></span></div>
     <button class="btn dl" id="dl" type="button" data-t="dl"></button>
-    <p id="dlMsg" class="demo hide" data-t="dlNote"></p>
-    <h2 class="serif" data-t="listTitle"></h2>
-    <div id="fullList"></div>
-    <button class="link" id="reset" type="button">↺ Demo reset</button>
+  </div>
+
+  <div class="trust">
+    <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 28c-4.4 0-8-3.4-8-7.6 0-4 3.2-7.4 7.4-7.6C14.6 9 18.9 6 24 6s9.4 3 10.6 6.8c4.2.2 7.4 3.6 7.4 7.6 0 4.2-3.6 7.6-8 7.6"/><path d="M14 24v18h20V24M14 36h20"/></svg>
+    <span class="bar"></span>
+    <p data-t="trust"></p>
+  </div>
+  <p class="fresh" data-t="monthly"></p>
+
+  <h2 class="serif" id="listHead" data-t="taste"></h2>
+  <div id="openList"></div>
+  <p class="oneHint" id="oneHint" data-t="orOne"></p>
+  <div class="lgrid" id="lockedList"></div>
+
+  <div class="about">
+    <section><h3 data-t="whoT"></h3><p data-t="whoP"></p></section>
+    <section><h3 data-t="payT"></h3><p data-t="payP"></p></section>
+    <section><h3 data-t="whyT"></h3><p data-t="whyP"></p></section>
   </div>
 
   <footer>
@@ -159,7 +149,8 @@ footer{padding:30px 0;color:var(--mut);font-size:13px;display:grid;gap:6px}
   </footer>
 </main>
 
-<div class="sticky" id="sticky"><button class="btn" id="unlock2" type="button"><span data-t="cta2"></span> · 1,99 €</button></div>
+<div class="sticky" id="sticky"><button class="btn" id="unlock2" type="button"><span data-t="cta2"></span> · 2,99 €</button></div>
+<div class="toast hide" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 //---------------------------------------------------------------------
@@ -2463,153 +2454,115 @@ var qrcode = function() {
 </script>
 <script>
 {
-
-const L = {
-  en:{tag:"Where Athenians really eat",title:"Eat like a real Greek",sub:"Hand-picked places locals actually go to. No tourist traps, no paid listings.",s1:"Scan the code",s2:"Pay €1.99 — 5 days access",s3:"New picks every 2 days",refresh:"Every 2 days our team revisits, researches and re-ranks the list — so you only get the real gems.",cta:"Unlock the list · €1.99",demo:"Demo — no real payment",listTitle:"Your list",unlocked:"Unlocked · 5 days left",next:"Next refresh in 2 days",order:"Must try",preview:"Preview",lockedMore:"+ 14 more places after unlock",tg:"Get it on Telegram too",cats:["Taverna","Souvlaki","Bakery","Meze & ouzo"]},
-  el:{tag:"Εκεί που τρώνε πραγματικά οι Αθηναίοι",title:"Φάε σαν αληθινός Έλληνας",sub:"Μαγαζιά διαλεγμένα ένα-ένα, εκεί που πάνε οι ντόπιοι. Χωρίς τουριστικές παγίδες, χωρίς πληρωμένες καταχωρίσεις.",s1:"Σκάναρε τον κωδικό",s2:"Πλήρωσε 1,99 € — πρόσβαση 5 ημέρες",s3:"Νέες επιλογές κάθε 2 ημέρες",refresh:"Κάθε 2 ημέρες η ομάδα μας ξαναεπισκέπτεται, ερευνά και ξανακατατάσσει τη λίστα — για να βρίσκεις μόνο τα πραγματικά διαμάντια.",cta:"Ξεκλείδωσε τη λίστα · 1,99 €",demo:"Δοκιμαστικό — χωρίς πραγματική πληρωμή",listTitle:"Η λίστα σου",unlocked:"Ξεκλειδώθηκε · απομένουν 5 ημέρες",next:"Επόμενη ανανέωση σε 2 ημέρες",order:"Δοκίμασε",preview:"Προεπισκόπηση",lockedMore:"+ 14 ακόμη μαγαζιά μετά το ξεκλείδωμα",tg:"Και στο Telegram",cats:["Ταβέρνα","Σουβλάκι","Φούρνος","Μεζέδες & ούζο"]},
-  de:{tag:"Wo Athener wirklich essen",title:"Iss wie ein echter Grieche",sub:"Handverlesene Lokale, in die Einheimische wirklich gehen. Keine Touristenfallen, keine bezahlten Einträge.",s1:"Code scannen",s2:"1,99 € zahlen — 5 Tage Zugang",s3:"Alle 2 Tage neue Tipps",refresh:"Alle 2 Tage besucht, prüft und sortiert unser Team die Liste neu — damit du nur die echten Perlen findest.",cta:"Liste freischalten · 1,99 €",demo:"Demo — keine echte Zahlung",listTitle:"Deine Liste",unlocked:"Freigeschaltet · noch 5 Tage",next:"Nächstes Update in 2 Tagen",order:"Unbedingt probieren",preview:"Vorschau",lockedMore:"+ 14 weitere Lokale nach dem Freischalten",tg:"Auch auf Telegram",cats:["Taverne","Souvlaki","Bäckerei","Meze & Ouzo"]},
-  fr:{tag:"Là où les Athéniens mangent vraiment",title:"Mangez comme un vrai Grec",sub:"Des adresses choisies une à une, fréquentées par les habitants. Pas de pièges à touristes, pas d'annonces payées.",s1:"Scannez le code",s2:"Payez 1,99 € — accès 5 jours",s3:"Nouvelles adresses tous les 2 jours",refresh:"Tous les 2 jours, notre équipe revisite, vérifie et reclasse la liste — pour ne garder que les vraies pépites.",cta:"Débloquer la liste · 1,99 €",demo:"Démo — aucun paiement réel",listTitle:"Votre liste",unlocked:"Débloqué · encore 5 jours",next:"Prochaine mise à jour dans 2 jours",order:"À goûter",preview:"Aperçu",lockedMore:"+ 14 autres adresses après déblocage",tg:"Aussi sur Telegram",cats:["Taverne","Souvlaki","Boulangerie","Mezzés & ouzo"]},
-  it:{tag:"Dove mangiano davvero gli ateniesi",title:"Mangia come un vero greco",sub:"Locali scelti uno a uno, dove vanno davvero gli abitanti. Niente trappole per turisti, niente annunci a pagamento.",s1:"Scansiona il codice",s2:"Paga 1,99 € — accesso per 5 giorni",s3:"Nuove scelte ogni 2 giorni",refresh:"Ogni 2 giorni il nostro team rivisita, verifica e riordina la lista — così trovi solo le vere chicche.",cta:"Sblocca la lista · 1,99 €",demo:"Demo — nessun pagamento reale",listTitle:"La tua lista",unlocked:"Sbloccata · ancora 5 giorni",next:"Prossimo aggiornamento tra 2 giorni",order:"Da provare",preview:"Anteprima",lockedMore:"+ altri 14 locali dopo lo sblocco",tg:"Anche su Telegram",cats:["Taverna","Souvlaki","Panetteria","Mezze & ouzo"]},
-  es:{tag:"Donde comen de verdad los atenienses",title:"Come como un auténtico griego",sub:"Sitios elegidos uno a uno, a los que van los de aquí. Sin trampas para turistas ni anuncios pagados.",s1:"Escanea el código",s2:"Paga 1,99 € — acceso 5 días",s3:"Nuevas recomendaciones cada 2 días",refresh:"Cada 2 días nuestro equipo revisa, investiga y reordena la lista — para que solo encuentres las auténticas joyas.",cta:"Desbloquea la lista · 1,99 €",demo:"Demo — sin pago real",listTitle:"Tu lista",unlocked:"Desbloqueada · quedan 5 días",next:"Próxima actualización en 2 días",order:"Imprescindible",preview:"Vista previa",lockedMore:"+ 14 sitios más al desbloquear",tg:"También en Telegram",cats:["Taberna","Souvlaki","Panadería","Mezze y ouzo"]},
-  nl:{tag:"Waar Atheners echt eten",title:"Eet als een echte Griek",sub:"Zorgvuldig gekozen adresjes waar de locals echt komen. Geen toeristenvallen, geen betaalde vermeldingen.",s1:"Scan de code",s2:"Betaal € 1,99 — 5 dagen toegang",s3:"Elke 2 dagen nieuwe tips",refresh:"Elke 2 dagen bezoekt, onderzoekt en herschikt ons team de lijst — zodat je alleen de echte pareltjes vindt.",cta:"Ontgrendel de lijst · € 1,99",demo:"Demo — geen echte betaling",listTitle:"Jouw lijst",unlocked:"Ontgrendeld · nog 5 dagen",next:"Volgende update over 2 dagen",order:"Moet je proeven",preview:"Voorproefje",lockedMore:"+ nog 14 adresjes na ontgrendelen",tg:"Ook op Telegram",cats:["Taverna","Souvlaki","Bakkerij","Meze & ouzo"]},
-  pt:{tag:"Onde os atenienses comem de verdade",title:"Coma como um verdadeiro grego",sub:"Lugares escolhidos a dedo, onde os locais vão mesmo. Sem armadilhas para turistas, sem anúncios pagos.",s1:"Leia o código",s2:"Pague 1,99 € — acesso por 5 dias",s3:"Novas escolhas a cada 2 dias",refresh:"A cada 2 dias a nossa equipa revisita, pesquisa e reordena a lista — para encontrar só as verdadeiras joias.",cta:"Desbloquear a lista · 1,99 €",demo:"Demo — sem pagamento real",listTitle:"A sua lista",unlocked:"Desbloqueada · faltam 5 dias",next:"Próxima atualização em 2 dias",order:"Não pode faltar",preview:"Pré-visualização",lockedMore:"+ mais 14 lugares após desbloquear",tg:"Também no Telegram",cats:["Taberna","Souvlaki","Padaria","Mezze e ouzo"]},
-  zh:{tag:"雅典人真正去吃饭的地方",title:"像真正的希腊人一样吃",sub:"精心挑选本地人常去的店。没有游客陷阱，没有付费推广。",s1:"扫描二维码",s2:"支付 1.99 欧元 — 5 天访问",s3:"每 2 天更新推荐",refresh:"我们的团队每 2 天重新探访、调研并重新排序清单——只为你找到真正的宝藏。",cta:"解锁清单 · 1.99 欧元",demo:"演示 — 不会真实扣款",listTitle:"你的清单",unlocked:"已解锁 · 剩余 5 天",next:"2 天后更新",order:"必点",preview:"预览",lockedMore:"解锁后还有 14 家店",tg:"Telegram 上也可使用",cats:["小酒馆","烤肉串","面包店","小菜与茴香酒"]},
-  ja:{tag:"アテネっ子が本当に通う店",title:"本物のギリシャ人のように食べよう",sub:"地元の人が実際に通う店だけを厳選。観光客向けの店も、有料掲載もありません。",s1:"コードをスキャン",s2:"1.99ユーロで5日間利用",s3:"2日ごとに新しいおすすめ",refresh:"チームが2日ごとに店を再訪・調査し、リストを並べ替えます——本当の名店だけをお届けするために。",cta:"リストを見る · 1.99ユーロ",demo:"デモ — 実際の支払いはありません",listTitle:"あなたのリスト",unlocked:"利用中 · 残り5日",next:"次の更新まで2日",order:"おすすめ",preview:"プレビュー",lockedMore:"購入後さらに14店舗",tg:"Telegramでも利用可能",cats:["タベルナ","スブラキ","ベーカリー","メゼとウーゾ"]}
-};
-
-const EXTRA={
-en:{dl:"Download the list",rate:"Our rating",hidden:"Unlock to see name & location",free:"Free pick",dlNote:"Saved to your phone — works offline"},
-el:{dl:"Κατέβασε τη λίστα",rate:"Η βαθμολογία μας",hidden:"Ξεκλείδωσε για όνομα & τοποθεσία",free:"Δωρεάν επιλογή",dlNote:"Αποθηκεύεται στο κινητό — δουλεύει και χωρίς internet"},
-de:{dl:"Liste herunterladen",rate:"Unsere Bewertung",hidden:"Freischalten für Name & Ort",free:"Gratis-Tipp",dlNote:"Auf dem Handy gespeichert — auch offline"},
-fr:{dl:"Télécharger la liste",rate:"Notre note",hidden:"Débloquez pour voir le nom et l'adresse",free:"Adresse offerte",dlNote:"Enregistrée sur votre téléphone — même hors ligne"},
-it:{dl:"Scarica la lista",rate:"Il nostro voto",hidden:"Sblocca per nome e posizione",free:"Consiglio gratuito",dlNote:"Salvata sul telefono — funziona offline"},
-es:{dl:"Descarga la lista",rate:"Nuestra nota",hidden:"Desbloquea para ver nombre y ubicación",free:"Recomendación gratis",dlNote:"Guardada en tu móvil — funciona sin conexión"},
-nl:{dl:"Download de lijst",rate:"Ons cijfer",hidden:"Ontgrendel voor naam & locatie",free:"Gratis tip",dlNote:"Opgeslagen op je telefoon — werkt offline"},
-pt:{dl:"Descarregar a lista",rate:"A nossa nota",hidden:"Desbloqueie para ver nome e local",free:"Sugestão grátis",dlNote:"Guardada no telemóvel — funciona offline"},
-zh:{dl:"下载清单",rate:"我们的评分",hidden:"解锁查看店名和位置",free:"免费推荐",dlNote:"保存到手机 — 离线也能用"},
-ja:{dl:"リストをダウンロード",rate:"私たちの評価",hidden:"購入で店名と場所を表示",free:"無料のおすすめ",dlNote:"スマホに保存 — オフラインでも使えます"}};
-Object.keys(EXTRA).forEach(k=>Object.assign(L[k],EXTRA[k]));
-const COVER={
-en:{title2:"Eat where Athenians eat",sub2:"Where to go and what to order in Athens.",cta2:"Unlock the guide",access:"Access for 5 days",trust:"I personally choose every place — none of them pay me.",fresh:"New picks every two days",taste:"Get a taste"},
-el:{title2:"Φάε εκεί που τρώνε οι Αθηναίοι",sub2:"Πού να πας και τι να παραγγείλεις στην Αθήνα.",cta2:"Ξεκλείδωσε τον οδηγό",access:"Πρόσβαση για 5 ημέρες",trust:"Επιλέγω προσωπικά τα μαγαζιά, χωρίς αμοιβή από αυτά.",fresh:"Νέες προτάσεις κάθε δύο ημέρες",taste:"Πάρε μια γεύση",free:"Δωρεάν πρόταση"},
-de:{title2:"Iss dort, wo Athener essen",sub2:"Wohin gehen und was bestellen in Athen.",cta2:"Guide freischalten",access:"Zugang für 5 Tage",trust:"Ich wähle jedes Lokal persönlich aus — keines bezahlt mich.",fresh:"Alle zwei Tage neue Tipps",taste:"Probier mal"},
-fr:{title2:"Mangez là où mangent les Athéniens",sub2:"Où aller et quoi commander à Athènes.",cta2:"Débloquer le guide",access:"Accès pendant 5 jours",trust:"Je choisis chaque adresse moi-même — aucune ne me paie.",fresh:"Nouvelles adresses tous les deux jours",taste:"Un avant-goût"},
-it:{title2:"Mangia dove mangiano gli ateniesi",sub2:"Dove andare e cosa ordinare ad Atene.",cta2:"Sblocca la guida",access:"Accesso per 5 giorni",trust:"Scelgo personalmente ogni locale — nessuno mi paga.",fresh:"Nuovi consigli ogni due giorni",taste:"Un assaggio"},
-es:{title2:"Come donde comen los atenienses",sub2:"Adónde ir y qué pedir en Atenas.",cta2:"Desbloquea la guía",access:"Acceso durante 5 días",trust:"Elijo personalmente cada sitio — ninguno me paga.",fresh:"Nuevas recomendaciones cada dos días",taste:"Un adelanto"},
-nl:{title2:"Eet waar Atheners eten",sub2:"Waar je heen gaat en wat je bestelt in Athene.",cta2:"Ontgrendel de gids",access:"5 dagen toegang",trust:"Ik kies elke zaak zelf — geen enkele betaalt mij.",fresh:"Elke twee dagen nieuwe tips",taste:"Een voorproefje"},
-pt:{title2:"Coma onde comem os atenienses",sub2:"Onde ir e o que pedir em Atenas.",cta2:"Desbloquear o guia",access:"Acesso por 5 dias",trust:"Escolho pessoalmente cada lugar — nenhum me paga.",fresh:"Novas sugestões a cada dois dias",taste:"Uma amostra"},
-zh:{title2:"去雅典人吃饭的地方吃饭",sub2:"在雅典去哪儿吃、点什么。",cta2:"解锁指南",access:"5 天访问权限",trust:"每家店都由我亲自挑选——没有任何店家付钱给我。",fresh:"每两天更新推荐",taste:"先尝一口"},
-ja:{title2:"アテネっ子が食べる店で食べよう",sub2:"アテネでどこへ行き、何を頼むか。",cta2:"ガイドを見る",access:"5日間アクセス",trust:"すべての店を私が自ら選んでいます。どの店からも報酬は受け取っていません。",fresh:"2日ごとに新しいおすすめ",taste:"ちょっと味見"}};
-Object.keys(COVER).forEach(k=>Object.assign(L[k],COVER[k]));
-const MORE2={
-en:{monthly:"The list is checked and refreshed every month",open1:"Open · €0.99",go:"Go there",eat:"Eat here:",orOne:"Or open just one place:",allAccess:"All places · 5 days",free:"Free pick",scan:"Scan to pay"},
-el:{monthly:"Η λίστα ελέγχεται και ανανεώνεται κάθε μήνα",open1:"Άνοιξέ το · 0,99 €",go:"Πήγαινε εκεί",eat:"Εδώ φάε:",orOne:"Ή άνοιξε μόνο ένα μαγαζί:",allAccess:"Όλα τα μαγαζιά · 5 ημέρες",scan:"Σκάναρε για πληρωμή"},
-de:{monthly:"Die Liste wird jeden Monat geprüft und aktualisiert",open1:"Öffnen · 0,99 €",go:"Hinfahren",eat:"Probier hier:",orOne:"Oder nur ein Lokal öffnen:",allAccess:"Alle Lokale · 5 Tage",scan:"Zum Bezahlen scannen"},
-fr:{monthly:"La liste est vérifiée et mise à jour chaque mois",open1:"Ouvrir · 0,99 €",go:"Y aller",eat:"Ici, goûtez :",orOne:"Ou ouvrez une seule adresse :",allAccess:"Toutes les adresses · 5 jours",scan:"Scannez pour payer"},
-it:{monthly:"La lista viene verificata e aggiornata ogni mese",open1:"Apri · 0,99 €",go:"Vai lì",eat:"Qui assaggia:",orOne:"Oppure apri un solo locale:",allAccess:"Tutti i locali · 5 giorni",scan:"Scansiona per pagare"},
-es:{monthly:"La lista se revisa y actualiza cada mes",open1:"Abrir · 0,99 €",go:"Ir allí",eat:"Aquí prueba:",orOne:"O abre solo un sitio:",allAccess:"Todos los sitios · 5 días",scan:"Escanea para pagar"},
-nl:{monthly:"De lijst wordt elke maand gecontroleerd en vernieuwd",open1:"Openen · € 0,99",go:"Ga erheen",eat:"Proef hier:",orOne:"Of open maar één adres:",allAccess:"Alle adressen · 5 dagen",scan:"Scan om te betalen"},
-pt:{monthly:"A lista é verificada e atualizada todos os meses",open1:"Abrir · 0,99 €",go:"Ir lá",eat:"Aqui prove:",orOne:"Ou abra só um lugar:",allAccess:"Todos os lugares · 5 dias",scan:"Leia para pagar"},
-zh:{monthly:"清单每月核查并更新",open1:"解锁 · 0.99 欧元",go:"前往",eat:"必吃：",orOne:"或只解锁一家店：",allAccess:"全部店铺 · 5 天",scan:"扫码支付"},
-ja:{monthly:"リストは毎月確認・更新しています",open1:"見る · 0.99ユーロ",go:"ここへ行く",eat:"ここの名物：",orOne:"1店舗だけ見ることもできます：",allAccess:"全店舗 · 5日間"}};
-Object.keys(MORE2).forEach(k=>Object.assign(L[k],MORE2[k]));
-const TYPES={en:["Taverna","Modern Greek","Meze café","Fish taverna","Ouzeri","Grill house","Asian-Greek"],
-el:["Ταβέρνα","Σύγχρονη ελληνική","Καφενείο-μεζεδοπωλείο","Ψαροταβέρνα","Ουζερί","Ψησταριά","Ασιατική-ελληνική"],
-de:["Taverne","Modern griechisch","Meze-Kafenion","Fischtaverne","Ouzeri","Grillhaus","Asiatisch-griechisch"],
-fr:["Taverne","Grec moderne","Café à mezzés","Taverne de poisson","Ouzeri","Grill","Asiatique-grec"],
-it:["Taverna","Greco moderno","Caffè di mezze","Taverna di pesce","Ouzeri","Griglieria","Asiatico-greco"],
-es:["Taberna","Griego moderno","Café de mezze","Taberna de pescado","Ouzeri","Parrilla","Asiático-griego"],
-nl:["Taverna","Modern Grieks","Meze-café","Visrestaurant","Ouzeri","Grillhuis","Aziatisch-Grieks"],
-pt:["Taberna","Grego moderno","Café de mezze","Taberna de peixe","Ouzeri","Churrasqueira","Asiático-grego"],
-zh:["小酒馆","现代希腊菜","小菜咖啡馆","海鲜小馆","茴香酒馆","烧烤店","亚洲希腊融合菜"],
-ja:["タベルナ","モダンギリシャ料理","メゼのカフェ","魚料理のタベルナ","ウゼリ","グリル","アジアン×ギリシャ"]};
-const RTL={
-he:{title2:"אכלו איפה שהאתונאים אוכלים",sub2:"לאן ללכת ומה להזמין באתונה.",cta2:"פתחו את המדריך",allAccess:"כל המקומות · 5 ימים",demo:"הדגמה — ללא תשלום אמיתי",trust:"אני בוחר באופן אישי כל מקום — אף אחד מהם לא משלם לי.",monthly:"הרשימה נבדקת ומתעדכנת בכל חודש",taste:"טעימה ראשונה",orOne:"או פתחו מקום אחד בלבד:",unlocked:"נפתח · נותרו 5 ימים",dl:"הורידו את הרשימה",dlNote:"נשמר בטלפון — עובד גם בלי אינטרנט",listTitle:"הרשימה שלכם",tg:"זמין גם בטלגרם",free:"המלצה חינם",eat:"כאן תאכלו:",go:"סעו לשם",open1:"פתחו · 0.99 €",scan:"סרקו לתשלום"},
-ar:{title2:"كُل حيث يأكل أهل أثينا",sub2:"إلى أين تذهب وماذا تطلب في أثينا.",cta2:"افتح الدليل",allAccess:"كل الأماكن · 5 أيام",demo:"تجريبي — بدون دفع حقيقي",trust:"أختار كل مكان بنفسي — ولا يدفع لي أيٌّ منها.",monthly:"تُراجَع القائمة وتُحدَّث كل شهر",taste:"تذوّق أولاً",orOne:"أو افتح مكاناً واحداً فقط:",unlocked:"تم الفتح · متبقٍ 5 أيام",dl:"حمّل القائمة",dlNote:"محفوظة على هاتفك — تعمل دون إنترنت",listTitle:"قائمتك",tg:"متوفر أيضاً على تيليغرام",free:"اقتراح مجاني",eat:"كُل هنا:",go:"اذهب إلى هناك",open1:"افتح · 0.99 €",scan:"امسح للدفع"}};
-Object.keys(RTL).forEach(k=>{L[k]=Object.assign({},L.en,RTL[k])});
-TYPES.he=["טברנה","מטבח יווני מודרני","קפנייו ומזה","טברנת דגים","אוזרי","גריל","אסייתי-יווני"];
-TYPES.ar=["تافيرنا","مطبخ يوناني حديث","مقهى مازة","تافيرنا أسماك","أوزيري","مشويات","آسيوي-يوناني"];
-const LANGS=[["en","EN"],["el","ΕΛ"],["de","DE"],["fr","FR"],["it","IT"],["es","ES"],["nl","NL"],["pt","PT"],["zh","中文"],["ja","日本語"],["he","עברית"],["ar","العربية"]];
-// r: η βαθμολογία σου (1-10) — συμπληρώνεται όταν τη στείλεις
-const SHOPS=[
- {id:2,name:"Το Ρίνι",latin:"To Rini",d:"couscous",ty:1,areaEl:"Δίπλα στο Αρχαιολογικό Μουσείο",area:"Next to the Archaeological Museum",dishEl:"Κατσικάκι με κους κους",dish:"Goat with couscous",q:"Το Ρίνι Ρεθύμνου 8 Αθήνα",r:4.8,scan:"スキャンして支払う"},
- {id:1,name:"Το Υπόγειο του Μαραθωνίτη",latin:"Marathonitis",d:"chops",ty:0,areaEl:"Παγκράτι",area:"Pangrati",dishEl:"Παϊδάκια",dish:"Lamb chops",q:"Μαραθωνίτης Βίνκελμαν 3 Παγκράτι",r:null},
- {id:3,name:"Η Σκόπα",latin:"I Skopa",d:"pie",ty:2,areaEl:"Ηλιούπολη",area:"Ilioupoli",dishEl:"Παστουρμαδόπιτα",dish:"Pastrami pie (pastourmadopita)",q:"Σκόπα 11 Ηλιούπολη",r:null},
- {id:4,name:"Μικρές Κυκλάδες",latin:"Mikres Kyklades",d:"saganaki",ty:3,areaEl:"Ηλιούπολη",area:"Ilioupoli",dishEl:"Γαρίδες σαγανάκι",dish:"Shrimp saganaki",q:"Μικρές Κυκλάδες Πανταζή 56 Ηλιούπολη",r:4.7},
- {id:5,name:"Λινού Σουμπάσης & Σία",latin:"Linou Soumpasis & Sia",d:"carpaccio",ty:1,areaEl:"Ψυρρή",area:"Psyrri",dishEl:"Καρπάτσιο παλαμίδας",dish:"Bonito carpaccio",q:"Linou Soumpasis Melanthiou 2 Athens",r:null},
- {id:6,name:"Ντύλαν",latin:"Dylan",d:"cod",ty:1,areaEl:"Κυψέλη",area:"Kypseli",dishEl:"Μπακαλιάρος ραγού",dish:"Cod ragout",q:"Ντύλαν Αγίας Ζώνης 38 Κυψέλη",r:null},
- {id:7,name:"Λέσβιον",latin:"Lesvion",d:"octopus",ty:4,areaEl:"Γαλάτσι",area:"Galatsi",dishEl:"Ψητό χταπόδι",dish:"Grilled octopus",q:"Λέσβιον Βαρδουσίων 3 Γαλάτσι",r:4.6},
- {id:8,name:"Στις Ελιές",latin:"Stis Elies",d:"skewers",ty:5,areaEl:"Σπάτα",area:"Spata (near the airport)",dishEl:"Προβατίνα στη σχάρα",dish:"Grilled mutton (provatina)",q:"Στις Ελιές Σπάτα",r:4.6},
- {id:9,name:"Garum",latin:"Garum Athens",d:"dumplings",ty:6,areaEl:"Μετς",area:"Mets",dishEl:"Γαριδοπιτάκια",dish:"Shrimp dumplings",q:"Garum Athens Mets",r:null},
- {id:10,name:"Ραμόνα",latin:"Ramona",d:"pie",ty:0,areaEl:"Καλλιθέα",area:"Kallithea",dishEl:"Τυροπιτάρι",dish:"Cheese pie (tyropitari)",q:"Ταβέρνα Ραμόνα Μίνωος 11 Καλλιθέα",r:4.8},
- {id:11,name:"Μαύρος Γάτος",latin:"Mavros Gatos",d:"chops",ty:0,areaEl:"Παγκράτι",area:"Pangrati",dishEl:"Παϊδάκια",dish:"Lamb chops",q:"Μαύρος Γάτος Πολέμωνος 4 Παγκράτι",r:4.8},
- {id:12,name:"Ο Ρίρης",latin:"O Riris",d:"langoustine",ty:4,areaEl:"Καλλίπολη, Πειραιάς",area:"Kallipoli, Piraeus",dishEl:"Καραβίδες",dish:"Langoustines",q:"Ο Ρίρης Κλεισόβης 127 Πειραιάς",r:4.5},
- {id:13,name:"Τα Κανάρια",latin:"Ta Kanaria",d:"friedshrimp",ty:3,areaEl:"Μοσχάτο",area:"Moschato",dishEl:"Τηγανητές γαρίδες",dish:"Fried shrimp",q:"Τα Κανάρια Κανάρη 119 Μοσχάτο",r:null}
-];
+const CFG={"api":"https://eatlikeagreek-api.onrender.com","demo":false};
+const LANGS=["el","en","de","fr","it","es","nl","pt","zh","ja","he","ar"], LBL={"el":"ΕΛ","en":"EN","de":"DE","fr":"FR","it":"IT","es":"ES","nl":"NL","pt":"PT","zh":"中文","ja":"日本語","he":"עברית","ar":"العربية"}, KEYS=["title2","sub2","cta2","allAccess","trust","monthly","taste","orOne","open1","scan","free","eat","go","until","dl","listTitle","tg","whoT","whoP","payT","payP","whyT","whyP","loading","soon","err","paidOk","demo"];
+const S={"el":["Φάε εκεί που τρώνε οι Αθηναίοι","Πού να πας και τι να παραγγείλεις στην Αθήνα.","Ξεκλείδωσε τον οδηγό","Όλα τα μαγαζιά · 7 ημέρες","Επιλέγουμε προσωπικά κάθε μαγαζί — κανένα δεν μας πληρώνει.","Η λίστα ελέγχεται και ανανεώνεται κάθε μήνα","Πάρε μια γεύση","Ή άνοιξε μόνο ένα μαγαζί:","Άνοιξέ το · 0,99 €","Σκάναρε για πληρωμή","Δωρεάν πρόταση","Εδώ φάε:","Πήγαινε εκεί","Ξεκλείδωτο έως","Κατέβασε τη λίστα","Η λίστα σου","Και στο Telegram","Ποιοι είμαστε","Είμαστε μια μικρή παρέα από γευσιγνώστες, παλιούς εστιάτορες, σεφ και ανθρώπους με γούστο, που ζουν και τρώνε στην Αθήνα. Ξέρουμε πού πάει ο Αθηναίος όταν θέλει να φάει καλά — και αυτό μοιραζόμαστε μαζί σου.","Πώς πληρωνόμαστε","Μόνο από εσένα. Είμαστε ανεξάρτητοι: κανένα μαγαζί δεν μας πληρώνει, δεν μας κερνάει και δεν διαφημίζεται εδώ. Έτσι η λίστα μένει έντιμη.","Γιατί το φτιάξαμε","Για να βοηθήσουμε όσους ταξιδεύουν στην Ελλάδα να φάνε όπως εμείς, και να τιμήσουμε την ελληνική φιλοξενία εκεί που ζει πραγματικά: στο τραπέζι μιας καλής ταβέρνας.","Μεταφορά στην ασφαλή πληρωμή…","Οι πληρωμές ανοίγουν σύντομα.","Κάτι πήγε στραβά. Δοκίμασε ξανά.","Η πληρωμή ολοκληρώθηκε — καλή όρεξη!","Δοκιμαστικό — χωρίς πραγματική πληρωμή"],"en":["Eat where Athenians eat","Where to go and what to order in Athens.","Unlock the guide","All places · 7 days","We personally choose every place — none of them pay us.","The list is checked and refreshed every month","Get a taste","Or open just one place:","Open · €0.99","Scan to pay","Free pick","Eat here:","Go there","Unlocked until","Download the list","Your list","Also on Telegram","Who we are","We are a small group of food lovers, former restaurant owners, chefs and people with taste who live and eat in Athens. We know where Athenians go when they want to eat well — and we share it with you.","How we get paid","Only by you. We are independent: no restaurant pays us, treats us or advertises here. That keeps the list honest.","Why we made it","To help travellers in Greece eat the way we do, and to honour Greek hospitality where it truly lives: at the table of a good taverna.","Taking you to secure payment…","Payments are opening soon.","Something went wrong. Please try again.","Payment complete — enjoy your meal!","Demo — no real payment"],"de":["Iss dort, wo Athener essen","Wohin gehen und was bestellen in Athen.","Guide freischalten","Alle Lokale · 7 Tage","Wir wählen jedes Lokal persönlich aus — keines bezahlt uns.","Die Liste wird jeden Monat geprüft und aktualisiert","Probier mal","Oder nur ein Lokal öffnen:","Öffnen · 0,99 €","Zum Bezahlen scannen","Gratis-Tipp","Hier essen:","Hinfahren","Freigeschaltet bis","Liste herunterladen","Deine Liste","Auch auf Telegram","Wer wir sind","Wir sind eine kleine Gruppe aus Feinschmeckern, ehemaligen Wirten, Köchen und Menschen mit Geschmack, die in Athen leben und essen. Wir wissen, wohin Athener gehen, wenn sie gut essen wollen — und teilen es mit dir.","Wie wir bezahlt werden","Nur von dir. Wir sind unabhängig: Kein Lokal bezahlt uns, lädt uns ein oder wirbt hier. So bleibt die Liste ehrlich.","Warum wir das machen","Damit Reisende in Griechenland so essen wie wir — und um die griechische Gastfreundschaft dort zu ehren, wo sie wirklich lebt: am Tisch einer guten Taverne.","Weiter zur sicheren Zahlung…","Zahlungen starten in Kürze.","Etwas ist schiefgelaufen. Bitte versuche es erneut.","Zahlung abgeschlossen — guten Appetit!","Demo — keine echte Zahlung"],"fr":["Mangez là où mangent les Athéniens","Où aller et quoi commander à Athènes.","Débloquer le guide","Toutes les adresses · 7 jours","Nous choisissons chaque adresse nous-mêmes — aucune ne nous paie.","La liste est vérifiée et mise à jour chaque mois","Un avant-goût","Ou ouvrez une seule adresse :","Ouvrir · 0,99 €","Scannez pour payer","Adresse offerte","À manger ici :","Y aller","Débloqué jusqu'au","Télécharger la liste","Votre liste","Aussi sur Telegram","Qui sommes-nous","Nous sommes une petite équipe de gourmets, d'anciens restaurateurs, de chefs et de gens de goût qui vivent et mangent à Athènes. Nous savons où vont les Athéniens quand ils veulent bien manger — et nous le partageons avec vous.","Comment sommes-nous payés","Uniquement par vous. Nous sommes indépendants : aucun restaurant ne nous paie, ne nous invite ni ne fait de publicité ici. La liste reste ainsi honnête.","Pourquoi nous l'avons créé","Pour aider les voyageurs en Grèce à manger comme nous, et pour honorer l'hospitalité grecque là où elle vit vraiment : à la table d'une bonne taverne.","Redirection vers le paiement sécurisé…","Les paiements ouvrent bientôt.","Une erreur s'est produite. Veuillez réessayer.","Paiement réussi — bon appétit !","Démo — aucun paiement réel"],"it":["Mangia dove mangiano gli ateniesi","Dove andare e cosa ordinare ad Atene.","Sblocca la guida","Tutti i locali · 7 giorni","Scegliamo personalmente ogni locale — nessuno ci paga.","La lista viene verificata e aggiornata ogni mese","Un assaggio","Oppure apri un solo locale:","Apri · 0,99 €","Scansiona per pagare","Consiglio gratuito","Qui mangia:","Vai lì","Sbloccato fino al","Scarica la lista","La tua lista","Anche su Telegram","Chi siamo","Siamo un piccolo gruppo di buongustai, ex ristoratori, chef e persone di gusto che vivono e mangiano ad Atene. Sappiamo dove vanno gli ateniesi quando vogliono mangiare bene — e lo condividiamo con te.","Come veniamo pagati","Solo da te. Siamo indipendenti: nessun locale ci paga, ci offre da mangiare o fa pubblicità qui. Così la lista resta onesta.","Perché l'abbiamo creato","Per aiutare chi viaggia in Grecia a mangiare come noi e per onorare l'ospitalità greca dove vive davvero: alla tavola di una buona taverna.","Ti portiamo al pagamento sicuro…","I pagamenti apriranno a breve.","Qualcosa è andato storto. Riprova.","Pagamento completato — buon appetito!","Demo — nessun pagamento reale"],"es":["Come donde comen los atenienses","Adónde ir y qué pedir en Atenas.","Desbloquea la guía","Todos los sitios · 7 días","Elegimos personalmente cada sitio — ninguno nos paga.","La lista se revisa y actualiza cada mes","Un adelanto","O abre solo un sitio:","Abrir · 0,99 €","Escanea para pagar","Recomendación gratis","Aquí come:","Ir allí","Desbloqueado hasta el","Descarga la lista","Tu lista","También en Telegram","Quiénes somos","Somos un pequeño grupo de catadores, antiguos restauradores, chefs y gente con buen gusto que vive y come en Atenas. Sabemos adónde van los atenienses cuando quieren comer bien — y lo compartimos contigo.","Cómo nos pagan","Solo tú. Somos independientes: ningún restaurante nos paga, nos invita ni se anuncia aquí. Así la lista se mantiene honesta.","Por qué lo creamos","Para ayudar a quienes viajan por Grecia a comer como nosotros y honrar la hospitalidad griega donde de verdad vive: en la mesa de una buena taberna.","Te llevamos al pago seguro…","Los pagos abrirán pronto.","Algo salió mal. Inténtalo de nuevo.","Pago completado — ¡buen provecho!","Demo — sin pago real"],"nl":["Eet waar Atheners eten","Waar je heen gaat en wat je bestelt in Athene.","Ontgrendel de gids","Alle adressen · 7 dagen","We kiezen elk adres zelf — geen enkel betaalt ons.","De lijst wordt elke maand gecontroleerd en vernieuwd","Een voorproefje","Of open maar één adres:","Openen · € 0,99","Scan om te betalen","Gratis tip","Eet hier:","Ga erheen","Ontgrendeld tot","Download de lijst","Jouw lijst","Ook op Telegram","Wie we zijn","We zijn een kleine groep fijnproevers, oud-restauranthouders, chefs en mensen met smaak die in Athene wonen en eten. We weten waar Atheners heen gaan als ze goed willen eten — en dat delen we met jou.","Hoe we betaald worden","Alleen door jou. We zijn onafhankelijk: geen restaurant betaalt ons, trakteert ons of adverteert hier. Zo blijft de lijst eerlijk.","Waarom we dit maakten","Om reizigers in Griekenland te laten eten zoals wij, en om de Griekse gastvrijheid te eren waar die echt leeft: aan tafel in een goede taverna.","Je gaat naar de veilige betaling…","Betalingen gaan binnenkort open.","Er ging iets mis. Probeer het opnieuw.","Betaling gelukt — eet smakelijk!","Demo — geen echte betaling"],"pt":["Coma onde comem os atenienses","Onde ir e o que pedir em Atenas.","Desbloquear o guia","Todos os lugares · 7 dias","Escolhemos pessoalmente cada lugar — nenhum nos paga.","A lista é verificada e atualizada todos os meses","Uma amostra","Ou abra só um lugar:","Abrir · 0,99 €","Leia para pagar","Sugestão grátis","Coma aqui:","Ir lá","Desbloqueado até","Descarregar a lista","A sua lista","Também no Telegram","Quem somos","Somos um pequeno grupo de provadores, antigos donos de restaurantes, chefs e pessoas com bom gosto que vivem e comem em Atenas. Sabemos onde vão os atenienses quando querem comer bem — e partilhamos isso consigo.","Como somos pagos","Só por si. Somos independentes: nenhum restaurante nos paga, nos oferece refeições ou anuncia aqui. Assim a lista mantém-se honesta.","Porque o criámos","Para ajudar quem viaja pela Grécia a comer como nós e honrar a hospitalidade grega onde ela realmente vive: à mesa de uma boa taberna.","A levá-lo para o pagamento seguro…","Os pagamentos abrem em breve.","Algo correu mal. Tente novamente.","Pagamento concluído — bom apetite!","Demo — sem pagamento real"],"zh":["去雅典人吃饭的地方吃饭","在雅典去哪儿吃、点什么。","解锁指南","全部店铺 · 7 天","每家店都由我们亲自挑选——没有任何店家付钱给我们。","清单每月核查并更新","先尝一口","或只解锁一家店：","解锁 · 0.99 欧元","扫码支付","免费推荐","在这里吃：","前往","解锁至","下载清单","你的清单","Telegram 上也可使用","关于我们","我们是一群住在雅典、吃在雅典的美食家、前餐厅老板、厨师和有品味的人。我们知道雅典人想吃好饭时会去哪里——并与你分享。","我们的收入来源","只来自你。我们完全独立：没有任何餐厅付钱给我们、请我们吃饭或在这里做广告。所以这份清单始终诚实。","我们为什么做这件事","为了帮助来希腊旅行的人像我们一样吃饭，也为了向希腊人的热情好客致敬——它真正存在于一家好小酒馆的餐桌上。","正在前往安全支付…","支付功能即将开放。","出了点问题，请重试。","支付成功——祝你用餐愉快！","演示 — 不会真实扣款"],"ja":["アテネっ子が食べる店で食べよう","アテネでどこへ行き、何を頼むか。","ガイドを見る","全店舗 · 7日間","すべての店を私たちが自ら選んでいます。どの店からも報酬は受け取っていません。","リストは毎月確認・更新しています","ちょっと味見","1店舗だけ見ることもできます：","見る · 0.99ユーロ","スキャンして支払う","無料のおすすめ","ここで食べるなら：","ここへ行く","利用期限","リストをダウンロード","あなたのリスト","Telegramでも利用可能","私たちについて","私たちはアテネに住み、アテネで食べる美食家、元レストラン経営者、シェフ、そして味にこだわる人たちの小さなチームです。アテネの人がおいしいものを食べたいときに行く店を知っています——それをあなたにお伝えします。","私たちの収入について","収入はあなたからだけです。私たちは独立しており、どの店からもお金や接待を受けず、広告も載せていません。だからリストは正直なままです。","なぜ作ったのか","ギリシャを旅する人に私たちと同じように食べてほしい、そしてギリシャのおもてなしが本当に息づく場所——良いタベルナの食卓——に敬意を表したいからです。","安全な決済ページへ移動中…","決済はまもなく開始します。","エラーが発生しました。もう一度お試しください。","お支払いが完了しました。どうぞ召し上がれ！","デモ — 実際の支払いはありません"],"he":["אכלו איפה שהאתונאים אוכלים","לאן ללכת ומה להזמין באתונה.","פתחו את המדריך","כל המקומות · 7 ימים","אנחנו בוחרים בעצמנו כל מקום — אף אחד מהם לא משלם לנו.","הרשימה נבדקת ומתעדכנת בכל חודש","טעימה ראשונה","או פתחו מקום אחד בלבד:","פתחו · 0.99 €","סרקו לתשלום","המלצה חינם","כאן תאכלו:","סעו לשם","פתוח עד","הורידו את הרשימה","הרשימה שלכם","זמין גם בטלגרם","מי אנחנו","אנחנו קבוצה קטנה של טועמי אוכל, מסעדנים לשעבר, שפים ואנשים עם טעם טוב שגרים ואוכלים באתונה. אנחנו יודעים לאן הולכים האתונאים כשהם רוצים לאכול טוב — ומשתפים אתכם.","איך אנחנו מתפרנסים","רק מכם. אנחנו עצמאיים: אף מסעדה לא משלמת לנו, לא מזמינה אותנו ולא מפרסמת כאן. כך הרשימה נשארת הוגנת.","למה יצרנו את זה","כדי לעזור למטיילים ביוון לאכול כמונו, ולכבד את הכנסת האורחים היוונית במקום שבו היא באמת חיה: סביב השולחן של טברנה טובה.","מעבירים אתכם לתשלום מאובטח…","התשלומים ייפתחו בקרוב.","משהו השתבש. נסו שוב.","התשלום הושלם — בתיאבון!","הדגמה — ללא תשלום אמיתי"],"ar":["كُل حيث يأكل أهل أثينا","إلى أين تذهب وماذا تطلب في أثينا.","افتح الدليل","كل الأماكن · 7 أيام","نختار كل مكان بأنفسنا — ولا يدفع لنا أيٌّ منها.","تُراجَع القائمة وتُحدَّث كل شهر","تذوّق أولاً","أو افتح مكاناً واحداً فقط:","افتح · 0.99 €","امسح للدفع","اقتراح مجاني","كُل هنا:","اذهب إلى هناك","مفتوح حتى","حمّل القائمة","قائمتك","متوفر أيضاً على تيليغرام","من نحن","نحن فريق صغير من الذوّاقة وأصحاب المطاعم السابقين والطهاة وأصحاب الذوق، نعيش ونأكل في أثينا. نعرف إلى أين يذهب أهل أثينا حين يريدون أن يأكلوا جيداً — ونشارك ذلك معك.","كيف نكسب المال","منك فقط. نحن مستقلون: لا يدفع لنا أي مطعم، ولا يستضيفنا، ولا يعلن هنا. هكذا تبقى القائمة نزيهة.","لماذا أنشأناه","لنساعد المسافرين إلى اليونان على أن يأكلوا كما نأكل، ولنكرّم الضيافة اليونانية حيث تعيش حقاً: على مائدة تافيرنا جيدة.","جارٍ نقلك إلى الدفع الآمن…","سيتاح الدفع قريباً.","حدث خطأ ما. حاول مرة أخرى.","تم الدفع — بالهناء والشفاء!","تجريبي — بدون دفع حقيقي"]}, TYPES={"taverna":["Ταβέρνα","Taverna","Taverne","Taverne","Taverna","Taberna","Taverna","Taberna","小酒馆","タベルナ","טברנה","تافيرنا"],"modern":["Σύγχρονη ελληνική","Modern Greek","Modern griechisch","Grec moderne","Greco moderno","Griego moderno","Modern Grieks","Grego moderno","现代希腊菜","モダンギリシャ料理","מטבח יווני מודרני","مطبخ يوناني حديث"],"kafeneio":["Παραδοσιακό καφενείο","Traditional kafeneio","Traditionelles Kafenion","Café grec traditionnel","Caffè greco tradizionale","Café griego tradicional","Traditioneel kafenio","Café grego tradicional","传统希腊咖啡馆","伝統的なカフェニオン","קפנייו יווני מסורתי","مقهى يوناني تقليدي"],"fish":["Ψαροταβέρνα","Fish taverna","Fischtaverne","Taverne de poisson","Taverna di pesce","Taberna de pescado","Visrestaurant","Taberna de peixe","海鲜小馆","魚料理のタベルナ","טברנת דגים","تافيرنا أسماك"],"ouzeri":["Ουζερί","Ouzeri","Ouzeri","Ouzeri","Ouzeri","Ouzeri","Ouzeri","Ouzeri","茴香酒馆","ウゼリ","אוזרי","أوزيري"],"grill":["Ψησταριά","Grill house","Grillhaus","Grill","Griglieria","Parrilla","Grillhuis","Churrasqueira","烧烤店","グリル","גריל","مشويات"],"asian":["Ασιατική-ελληνική","Asian-Greek","Asiatisch-griechisch","Asiatique-grec","Asiatico-greco","Asiático-griego","Aziatisch-Grieks","Asiático-grego","亚洲希腊融合菜","アジアン×ギリシャ","אסייתי-יווני","آسيوي-يوناني"],"seafood":["Ψαρικά, σύγχρονη κουζίνα","Modern seafood","Moderne Fischküche","Cuisine de la mer moderne","Cucina di mare moderna","Cocina marinera moderna","Moderne viskeuken","Cozinha de peixe moderna","现代海鲜料理","モダンシーフード","מטבח דגים מודרני","مأكولات بحرية حديثة"],"gyros":["Γυράδικο-εστιατόριο","Gyros restaurant","Gyros-Restaurant","Restaurant de gyros","Ristorante di gyros","Restaurante de gyros","Gyrosrestaurant","Restaurante de gyros","希腊烤肉卷餐厅","ギロスレストラン","מסעדת ג'ירוס","مطعم جيروس"]}, DISH={"chops":["Παϊδάκια","Lamb chops","Lammkoteletts","Côtelettes d'agneau","Costolette d'agnello","Chuletas de cordero","Lamskoteletjes","Costeletas de borrego","羊排","ラムチョップ","צלעות כבש","ريش الضأن"],"wine":["Βαρελίσιο κρασί & ρετσίνα","Barrel wine & retsina","Fasswein & Retsina","Vin en fût & retsina","Vino sfuso e retsina","Vino de barril y retsina","Wijn van het vat & retsina","Vinho de barril e retsina","桶装葡萄酒和松香酒","樽ワインとレツィーナ","יין מהחבית ורצינה","نبيذ البرميل والريتسينا"],"goat":["Κατσικάκι με κους κους","Slow-cooked goat with couscous","Geschmortes Zicklein mit Couscous","Chevreau mijoté au couscous","Capretto stufato con couscous","Cabrito guisado con cuscús","Gestoofde geit met couscous","Cabrito estufado com cuscuz","慢炖山羊肉配古斯米","子ヤギの煮込みとクスクス","גדי מבושל לאט עם קוסקוס","لحم الماعز المطهو ببطء مع الكسكس"],"kontosouvli":["Κοντοσούβλι προβάτου","Mutton kontosouvli (spit-roasted)","Kontosouvli vom Schaf (am Spieß)","Kontosouvli de mouton (à la broche)","Kontosouvli di montone (allo spiedo)","Kontosouvli de cordero (al espetón)","Kontosouvli van schaap (aan het spit)","Kontosouvli de carneiro (no espeto)","希腊烤羊肉串","羊肉のコントスーヴリ（串焼き）","קונטוסובלי כבש על השיפוד","كونتوسوفلي لحم الضأن على السيخ"],"steamfish":["Αχνιστό ψάρι / αχνιστή στήρα","Steamed fish (sand steenbras)","Gedämpfter Fisch (Marmorbrasse)","Poisson à la vapeur (marbré)","Pesce al vapore (mormora)","Pescado al vapor (herrera)","Gestoomde vis (marmerbrasem)","Peixe ao vapor (ferreira)","清蒸鱼","蒸し魚","דג מאודה","سمك مطهو على البخار"],"carpaccio":["Καρπάτσιο παλαμίδας","Bonito carpaccio","Bonito-Carpaccio","Carpaccio de bonite","Carpaccio di palamita","Carpaccio de bonito","Carpaccio van bonito","Carpaccio de bonito","狐鲣生鱼片","カツオのカルパッチョ","קרפצ'יו בוניטו","كارباتشيو سمك البونيتو"],"codragout":["Μπακαλιάρος ραγού + σπεσιάλ ημέρας","Cod ragout + dish of the day","Kabeljau-Ragout + Tagesgericht","Ragoût de cabillaud + plat du jour","Ragù di merluzzo + piatto del giorno","Guiso de bacalao + plato del día","Kabeljauwragout + dagschotel","Guisado de bacalhau + prato do dia","炖鳕鱼 + 每日特餐","タラの煮込み＋本日のスペシャル","ראגו בקלה + מנת היום","يخنة سمك القد + طبق اليوم"],"mullet":["Φρέσκα μπαρμπούνια","Fresh red mullet","Frische Rotbarben","Rougets frais","Triglie fresche","Salmonetes frescos","Verse zeebarbeel","Salmonetes frescos","新鲜红鲻鱼","新鮮なヒメジ","ברבוניה טרייה","سمك البربوني الطازج"],"octopus":["Ψητό χταπόδι","Grilled octopus","Gegrillter Oktopus","Poulpe grillé","Polpo alla griglia","Pulpo a la parrilla","Gegrilde octopus","Polvo grelhado","烤章鱼","タコのグリル","תמנון צלוי","أخطبوط مشوي"],"provatina":["Προβατίνα στη σχάρα","Grilled mutton (provatina)","Gegrilltes Schaffleisch","Mouton grillé","Montone alla griglia","Carnero a la parrilla","Gegrild schapenvlees","Carneiro grelhado","烤羊肉","羊肉のグリル","בשר כבש על הגריל","لحم الضأن المشوي"],"duck":["Πάπια με τεριγιάκι","Duck teriyaki","Ente Teriyaki","Canard teriyaki","Anatra teriyaki","Pato teriyaki","Eend teriyaki","Pato teriyaki","照烧鸭","鴨の照り焼き","ברווז טריאקי","بط ترياكي"],"cod":["Μπακαλιάρος","Cod","Kabeljau","Cabillaud","Merluzzo","Bacalao","Kabeljauw","Bacalhau","鳕鱼","タラ","בקלה","سمك القد"],"cabbage":["Λαχανοντολμάδες","Stuffed cabbage rolls","Kohlrouladen","Feuilles de chou farcies","Involtini di cavolo","Rollitos de col rellenos","Gevulde koolrolletjes","Charutos de couve","希腊卷心菜卷","ロールキャベツ","כרוב ממולא","ملفوف محشي"],"gemista":["Γεμιστά","Stuffed tomatoes & peppers (gemista)","Gefüllte Tomaten & Paprika","Tomates et poivrons farcis","Pomodori e peperoni ripieni","Tomates y pimientos rellenos","Gevulde tomaten & paprika's","Tomates e pimentos recheados","希腊酿番茄和甜椒","トマトとピーマンの詰め物","עגבניות ופלפלים ממולאים","طماطم وفلفل محشي"],"liver":["Συκώτι με μπόλια αρνιού","Liver wrapped in lamb caul fat","Leber im Lammnetz","Foie en crépine d'agneau","Fegato avvolto nella rete d'agnello","Hígado envuelto en redaño de cordero","Lever in lamsnetvet","Fígado envolto em redenho de borrego","羊网油包肝","子羊の網脂で包んだレバー","כבד עטוף בשומן כבש","كبد ملفوف بشحم الضأن"],"steak":["Μπριζόλα από ελληνική αγελάδα","Greek beef steak","Steak vom griechischen Rind","Steak de bœuf grec","Bistecca di manzo greco","Chuletón de ternera griega","Steak van Grieks rund","Bife de vaca grega","希腊牛排","ギリシャ産牛のステーキ","סטייק בקר יווני","ستيك لحم بقري يوناني"],"friedmullet":["Φρέσκα τηγανητά μπαρμπούνια","Fresh fried red mullet","Frisch frittierte Rotbarben","Rougets frits","Triglie fritte","Salmonetes fritos","Gefrituurde zeebarbeel","Salmonetes fritos","炸红鲻鱼","ヒメジのフライ","ברבוניה מטוגנת","بربوني مقلي"],"saganaki":["Γαρίδες σαγανάκι","Shrimp saganaki","Garnelen Saganaki","Crevettes saganaki","Gamberi saganaki","Gambas saganaki","Garnalen saganaki","Camarão saganaki","番茄羊奶酪烩虾","海老のサガナキ","שרימפס סגנאקי","روبيان ساغاناكي"],"amvrakikos":["Φρέσκιες ελληνικές γαρίδες Αμβρακικού","Fresh Greek shrimp from the Amvrakikos Gulf","Frische griechische Garnelen aus dem Amvrakikos-Golf","Crevettes grecques fraîches du golfe d'Amvrakikos","Gamberi greci freschi del golfo di Amvrakikos","Gambas griegas frescas del golfo de Amvrakikos","Verse Griekse garnalen uit de Amvrakikos-golf","Camarão grego fresco do golfo de Amvrakikos","新鲜的希腊安布拉基科斯湾虾","アンヴラキコス湾の新鮮なギリシャ産エビ","שרימפס יווני טרי ממפרץ אמברקיקוס","روبيان يوناني طازج من خليج أمفراكيكوس"],"revithada":["Ρεβυθάδα με ξινόχοντρο","Chickpea stew with xinochondros (sour trahana)","Kichererbseneintopf mit Xinochondros","Ragoût de pois chiches au xinochondros","Stufato di ceci con xinochondros","Guiso de garbanzos con xinochondros","Kikkererwtenstoof met xinochondros","Guisado de grão com xinochondros","鹰嘴豆炖菜配酸麦粒","ひよこ豆の煮込み（クシノホンドロス添え）","תבשיל חומוס עם קסינוחונדרוס","يخنة الحمص مع كسينوخوندروس"],"fricassee":["Φρικασέ λαβράκι","Sea bass fricassée","Wolfsbarsch-Frikassee","Fricassée de bar","Fricassea di branzino","Fricasé de lubina","Zeebaarsfricassee","Fricassé de robalo","柠檬蛋汁炖鲈鱼","スズキのフリカッセ","פריקסה לברק","فريكاسيه سمك القاروص"],"gyros":["Γύρος","Gyros","Gyros","Gyros","Gyros","Gyros","Gyros","Gyros","希腊烤肉卷","ギロス","ג'ירוס","جيروس"]}, NOTES={"rebetiko":["Ζωντανό ρεμπέτικο Δευτέρα–Πέμπτη & Κυριακή μεσημέρι","Live rebetiko music Mon–Thu & Sunday lunch","Live-Rebetiko Mo–Do & Sonntagmittag","Rebetiko live du lundi au jeudi et le dimanche midi","Rebetiko dal vivo lun–gio e domenica a pranzo","Rebetiko en directo de lunes a jueves y domingo a mediodía","Live rebetiko ma–do & zondagmiddag","Rebetiko ao vivo seg–qui e domingo ao almoço","周一至周四及周日中午有现场 rebetiko 音乐","月〜木と日曜昼にレンベーティカの生演奏","מוזיקת רבטיקו חיה בימים ב׳–ה׳ ובצהרי יום א׳","موسيقى ريبيتيكو حية من الاثنين إلى الخميس وظهر الأحد"],"traditional":["Παραδοσιακή ελληνική κουζίνα","Traditional Greek home cooking","Traditionelle griechische Küche","Cuisine grecque traditionnelle","Cucina greca tradizionale","Cocina griega tradicional","Traditionele Griekse keuken","Cozinha grega tradicional","传统希腊家常菜","伝統的なギリシャ家庭料理","מטבח יווני מסורתי","مطبخ يوناني تقليدي"],"daily":["Το μενού αλλάζει καθημερινά","The menu changes daily","Täglich wechselnde Karte","Le menu change chaque jour","Il menù cambia ogni giorno","El menú cambia cada día","Het menu wisselt dagelijks","O menu muda todos os dias","菜单每天更换","メニューは毎日変わります","התפריט מתחלף מדי יום","تتغير القائمة يومياً"]};
+const SHOPS=[{"id":16,"ty":"gyros","dishes":["gyros"],"notes":[],"r":null,"free":true,"name":"Meat the Greek","latin":"Meat the Greek","area_el":"Κέντρο (Φωκίωνος 2)","area":"City centre (Fokionos 2)","q":"Meat the Greek Athens"},{"id":2,"ty":"modern","dishes":["goat"],"notes":[],"r":4.8},{"id":1,"ty":"taverna","dishes":["chops","wine"],"notes":["rebetiko"],"r":null},{"id":3,"ty":"kafeneio","dishes":["kontosouvli"],"notes":["traditional"],"r":null},{"id":4,"ty":"fish","dishes":["steamfish"],"notes":[],"r":4.7},{"id":5,"ty":"modern","dishes":["carpaccio"],"notes":[],"r":null},{"id":6,"ty":"modern","dishes":["codragout"],"notes":[],"r":null},{"id":7,"ty":"ouzeri","dishes":["mullet","octopus"],"notes":[],"r":4.6},{"id":8,"ty":"grill","dishes":["provatina"],"notes":[],"r":4.6},{"id":9,"ty":"asian","dishes":["duck","cod"],"notes":[],"r":null},{"id":10,"ty":"taverna","dishes":["cabbage","gemista"],"notes":[],"r":4.8},{"id":11,"ty":"taverna","dishes":["liver","steak"],"notes":[],"r":4.8},{"id":12,"ty":"ouzeri","dishes":["friedmullet","saganaki"],"notes":[],"r":4.5},{"id":13,"ty":"fish","dishes":["amvrakikos"],"notes":[],"r":null},{"id":14,"ty":"modern","dishes":["revithada"],"notes":["daily"],"r":null},{"id":15,"ty":"seafood","dishes":["fricassee"],"notes":[],"r":4.8}];
+const LI=c=>LANGS.indexOf(c);
+const T=k=>S[lang][KEYS.indexOf(k)];
 const PIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const LOCK='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const ICON=['<path d="M10 22h28l-3 14H13Z"/><path d="M8 22h32M18 16c0-3 3-3 3-6M26 16c0-3 3-3 3-6"/>','<circle cx="24" cy="26" r="13"/><circle cx="24" cy="26" r="7"/><path d="M8 8v14M5 8v6a3 3 0 0 0 6 0V8M40 8c-3 2-4 6-4 10h4v16"/>','<path d="M14 10h16l-2 26H16Z"/><path d="M15 20h14M34 18h6v10a4 4 0 0 1-4 4h-2"/>','<path d="M6 24c8-10 22-10 30 0-8 10-22 10-30 0Z"/><path d="M36 24l6-6v12Z"/><circle cx="14" cy="22" r="1.5"/>','<path d="M16 10h16l-2 26H18Z"/><path d="M17 20h14"/>','<path d="M10 38 38 10"/><rect x="16" y="20" width="8" height="8" rx="2" transform="rotate(45 20 24)"/><rect x="24" y="12" width="8" height="8" rx="2" transform="rotate(45 28 16)"/>','<path d="M8 28c0-8 7-14 16-14s16 6 16 14v6H8Z"/><path d="M18 18l3 8M26 16l2 10M33 20l-1 8"/>'];
-const sc=r=>{if(!r)return '<span class="stars none">★ —</span>';const p=Math.round(r/5*100);return `<span class="stars" aria-label="${r} / 5"><span class="sbar"><span class="sfill" style="width:${p}%">★★★★★</span>★★★★★</span><b>${r.toFixed(1).replace('.',lang==='en'||lang==='zh'||lang==='ja'?'.':',')}</b></span>`};
-const sel=document.getElementById('lang');
-sel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
-let paid=false;const opened=new Set();
+const MUSIC='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function store(k,v){try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
-function pick(){const h=location.hash.slice(1);if(L[h])return h;const s=store('elag-lang');if(s&&L[s])return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return L[n]?n:'en'}
-let lang=pick();
-const el=()=>lang==='el';
-const TY=s=>(TYPES[lang]||TYPES.en)[s.ty];
-const maps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.q);
-function card(s,t,free){
-  return `<article class="card${free?' free':''}">
-  <div class="cbody"><div class="row"><span class="cat">${free?t.free:TY(s)}</span>${sc(s.r)}</div>
-  <span class="cname">${s.name}</span>${el()?'':`<span class="latin">${s.latin}</span>`}
-  <span class="meta">${el()?s.areaEl:s.area}</span>
-  <span class="eat"><b>${t.eat}</b> ${el()?s.dishEl:s.dish}</span>
-  <a class="go" href="${maps(s)}" rel="noopener">${PIN}${t.go}</a></div></article>`;
-}
-const BASE=location.href.split('#')[0];
+const params=new URLSearchParams(location.search);
+function pickLang(){const p=params.get('lang');if(p&&LI(p)>=0)return p;const h=location.hash.slice(1);if(LI(h)>=0)return h;const s=store('elag-lang');if(s&&LI(s)>=0)return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return LI(n)>=0?n:'en'}
+let lang=pickLang();
+const isEl=()=>lang==='el';
+// Ξεκλείδωτα: { id: privateData }, all, until
+let open={}, all=false, until=0;
+SHOPS.filter(s=>s.free).forEach(s=>open[s.id]=s);
+function loadTokens(){try{return JSON.parse(store('elag-tok')||'[]').filter(x=>x.exp*1000>Date.now())}catch(e){return []}}
+function saveTokens(a){store('elag-tok',JSON.stringify(a))}
+function toast(msg,ms){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hide');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.add('hide'),ms||3500)}
+const sc=r=>{if(!r)return '<span class="stars none">★ —</span>';const p=Math.round(r/5*100);const n=['en','zh','ja','he'].includes(lang)?r.toFixed(1):r.toFixed(1).replace('.',',');return `<span class="stars" aria-label="${r} / 5"><span class="sbar"><span class="sfill" style="width:${p}%">★★★★★</span>★★★★★</span><b>${n}</b></span>`};
+const TY=s=>TYPES[s.ty][LI(lang)];
+const DI=s=>s.dishes.map(d=>DISH[d][LI(lang)]).join(' · ');
+const NO=s=>s.notes.map(n=>`<span class="note">${n==='rebetiko'?MUSIC:''}${esc(NOTES[n][LI(lang)])}</span>`).join('');
+const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
+const BASE=location.origin+location.pathname;
+const buyUrl=id=>CFG.demo?location.href.split('#')[0]+'#buy-'+id:BASE+'?buy='+id+'&lang='+lang;
 const qrSvg=txt=>{try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:3,margin:2,scalable:true,alt:'QR'})}catch(e){return ''}};
-const qrBox=(id,t)=>`<div class="qr">${qrSvg(BASE+'#buy-'+id)}<span>${t.scan}</span></div>`;
-function lcard(s,t){
-  return `<article class="lcard" id="shop-${s.id}">
-  <div class="lbody"><div class="row"><span class="ltype"><span class="lk2">${LOCK}</span>${TY(s)}</span>${sc(s.r)}</div>
-  <span class="ldish"><b>${t.eat}</b> ${el()?s.dishEl:s.dish}</span>
-  <div class="lact"><button class="open1" type="button" data-id="${s.id}">${t.open1}</button>${qrBox(s.id,t)}</div></div></article>`;
+const qrBox=id=>`<div class="qr">${qrSvg(buyUrl(id))}<span>${esc(T('scan'))}</span></div>`;
+function card(s,p,free){
+  return `<article class="card${free?' free':''}"><div class="cbody"><div class="row"><span class="cat">${esc(free?T('free'):TY(s))}</span>${sc(s.r)}</div>
+  <span class="cname">${esc(p.name)}</span>${isEl()?'':`<span class="latin">${esc(p.latin)}</span>`}
+  <span class="meta">${esc(isEl()?p.area_el:p.area)}</span>
+  <span class="eat"><b>${esc(T('eat'))}</b> ${esc(DI(s))}</span>${NO(s)}
+  <a class="go" href="${maps(p)}" target="_blank" rel="noopener">${PIN}${esc(T('go'))}</a></div></article>`;
 }
-function download(){
-  const t=L[lang];const list=paid?SHOPS:SHOPS.filter((s,i)=>i===0||opened.has(s.id));
-  const txt='Eat Like a Greek — Athens\n\n'+list.map(s=>`${s.name} (${s.latin}) — ${el()?s.areaEl:s.area}\n${t.eat} ${el()?s.dishEl:s.dish}\n${maps(s)}`).join('\n\n');
-  const msg=document.getElementById('dlMsg');
-  (async()=>{try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:'eat-like-a-greek.txt',data:txt});msg.classList.remove('hide')}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='eat-like-a-greek.txt';document.body.appendChild(a);a.click();a.remove();msg.classList.remove('hide')}}catch(e){}})();
+function lcard(s){
+  return `<article class="lcard" id="shop-${s.id}"><div class="lbody"><div class="row"><span class="ltype"><span class="lk2">${LOCK}</span>${esc(TY(s))}</span>${sc(s.r)}</div>
+  <span class="ldish"><b>${esc(T('eat'))}</b> ${esc(DI(s))}</span>${NO(s)}
+  <div class="lact"><button class="open1" type="button" data-id="${s.id}">${esc(T('open1'))}</button>${qrBox(s.id)}</div></div></article>`;
 }
 function render(){
-  const t=L[lang];document.documentElement.lang=lang;document.documentElement.dir=(lang==='he'||lang==='ar')?'rtl':'ltr';sel.value=lang;
-  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
-  document.getElementById('freeCard').innerHTML=card(SHOPS[0],t,true);
-  const rest=SHOPS.slice(1);
-  document.getElementById('openedList').innerHTML=rest.filter(s=>opened.has(s.id)).map(s=>card(s,t,false)).join('');
-  document.getElementById('lockedList').innerHTML=rest.filter(s=>!opened.has(s.id)).map(s=>lcard(s,t)).join('');
-  document.getElementById('pkgQR').innerHTML=qrBox('all',t);
-  document.getElementById('fullList').innerHTML=SHOPS.map(s=>card(s,t,false)).join('');
-  document.getElementById('home').classList.toggle('hide',paid);
-  document.getElementById('paid').classList.toggle('hide',!paid);
-  document.getElementById('sticky').classList.toggle('hide',paid);
-  document.body.style.paddingBottom=paid?'0':'';
+  document.documentElement.lang=lang;document.documentElement.dir=(lang==='he'||lang==='ar')?'rtl':'ltr';sel.value=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});
+  const opened=SHOPS.filter(s=>open[s.id]), locked=SHOPS.filter(s=>!open[s.id]);
+  document.getElementById('openList').innerHTML=opened.map(s=>card(s,open[s.id],!!s.free&&!all)).join('');
+  document.getElementById('lockedList').innerHTML=locked.map(lcard).join('');
+  document.getElementById('oneHint').classList.toggle('hide',!locked.length);
+  document.getElementById('pkgQR').innerHTML=qrBox('all');
+  document.getElementById('buyBox').classList.toggle('hide',all);
+  document.getElementById('sticky').classList.toggle('hide',all);
+  document.getElementById('demoNote').classList.toggle('hide',!CFG.demo);
+  const any=opened.some(s=>!s.free);
+  document.getElementById('statusBox').classList.toggle('hide',!any);
+  if(any&&until){document.getElementById('untilTxt').textContent=T('until')+' '+new Date(until*1000).toLocaleDateString(lang,{day:'numeric',month:'long'})}
+  document.getElementById('listHead').textContent=all?T('listTitle'):T('taste');
+  document.body.style.paddingBottom=all?'0':'';
 }
-document.getElementById('lockedList').addEventListener('click',e=>{const b=e.target.closest('.open1');if(!b)return;opened.add(+b.dataset.id);render()});
-const btn1=document.getElementById('unlock'),sticky=document.getElementById('sticky');
-const obs=new IntersectionObserver(es=>{es.forEach(e=>sticky.classList.toggle('show',!e.isIntersecting))});obs.observe(btn1);
-const unlock=()=>{paid=true;render();window.scrollTo({top:0,behavior:'smooth'})};
+// --- Πληρωμή ---
+async function api(path,body){
+  const r=await fetch(CFG.api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('http '+r.status);return r.json();
+}
+async function buy(item){
+  if(CFG.demo){ // Δοκιμή χωρίς πληρωμή
+    until=Math.floor(Date.now()/1000)+7*86400;
+    if(item==='all'){all=true;SHOPS.forEach(s=>open[s.id]=s)}else{const s=SHOPS.find(x=>String(x.id)===String(item));if(s)open[s.id]=s}
+    render();toast(T('paidOk'));return;
+  }
+  if(!CFG.api){toast(T('soon'));return}
+  [btn1,btn2].forEach(b=>b.disabled=true);toast(T('loading'),20000);
+  try{const r=await api('/api/checkout',{item:String(item),lang,back:BASE});location.href=r.url}
+  catch(e){[btn1,btn2].forEach(b=>b.disabled=false);toast(T('soon'))}
+}
+async function refresh(){
+  const toks=loadTokens();if(!toks.length||!CFG.api)return;
+  try{const r=await api('/api/unlock',{tokens:toks.map(x=>x.t)});
+    all=!!r.all;until=r.until||0;(r.shops||[]).forEach(p=>open[p.id]=p);render();
+  }catch(e){}
+}
+async function claim(sid){
+  try{const r=await api('/api/claim',{sid});const toks=loadTokens();toks.push({t:r.token,exp:r.exp});saveTokens(toks);toast(T('paidOk'),5000)}
+  catch(e){toast(T('err'))}
+  history.replaceState(null,'',BASE+'?lang='+lang);
+  await refresh();
+}
+function download(){
+  const list=SHOPS.filter(s=>open[s.id]);
+  const txt='Eat Like a Greek — Athens\n\n'+list.map(s=>{const p=open[s.id];return `${p.name} (${p.latin}) — ${isEl()?p.area_el:p.area}\n${T('eat')} ${DI(s)}\n${maps(p)}`}).join('\n\n');
+  (async()=>{try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:'eat-like-a-greek.txt',data:txt});return}}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='eat-like-a-greek.txt';document.body.appendChild(a);a.click();a.remove()})();
+}
+const sel=document.getElementById('lang');
+sel.innerHTML=LANGS.map(c=>`<option value="${c}">${LBL[c]}</option>`).join('');
+const btn1=document.getElementById('unlock'),btn2=document.getElementById('unlock2'),sticky=document.getElementById('sticky');
+new IntersectionObserver(es=>es.forEach(e=>sticky.classList.toggle('show',!e.isIntersecting&&!all))).observe(btn1);
 sel.addEventListener('change',()=>{lang=sel.value;store('elag-lang',lang);render()});
-btn1.addEventListener('click',unlock);
-document.getElementById('unlock2').addEventListener('click',unlock);
+btn1.addEventListener('click',()=>buy('all'));btn2.addEventListener('click',()=>buy('all'));
+document.getElementById('lockedList').addEventListener('click',e=>{const b=e.target.closest('.open1');if(b)buy(b.dataset.id)});
 document.getElementById('dl').addEventListener('click',download);
-document.getElementById('reset').addEventListener('click',()=>{paid=false;opened.clear();render();window.scrollTo({top:0})});
-function route(){const h=location.hash.slice(1);if(L[h]){lang=h;render();return}
-  if(h==='buy-all'){paid=true;render();window.scrollTo({top:0});return}
-  const m=h.match(/^buy-(\d+)$/);if(m){opened.add(+m[1]);render();const e=document.querySelector('#openedList');if(e)e.scrollIntoView({behavior:'smooth'})}}
-window.addEventListener('hashchange',route);
-render();route();
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LI(h)>=0){lang=h;render()}else{const m=h.match(/^buy-(\w+)$/);if(m)buy(m[1])}});
+render();
+(async()=>{
+  const sid=params.get('sid');if(sid){await claim(sid);return}
+  await refresh();
+  const b=params.get('buy')||(location.hash.match(/^#buy-(\w+)$/)||[])[1];
+  if(b&&!all&&!(b!=='all'&&open[b]))buy(b);
+})();
 }
 </script>
 </body>
