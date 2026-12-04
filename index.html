@@ -2721,6 +2721,7 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LI(h
 render();
 (async()=>{
   const sid=params.get('sid');if(sid){await claim(sid);return}
+  const k=params.get('k');if(k){try{const pl=JSON.parse(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));const toks=loadTokens().filter(x=>x.t!==k);toks.push({t:k,exp:pl.exp});saveTokens(toks)}catch(e){}history.replaceState(null,'',BASE+'?lang='+lang)}
   await refresh();
   const b=params.get('buy')||(location.hash.match(/^#buy-(\w+)$/)||[])[1];
   if(b&&!all&&!(b!=='all'&&open[b]))buy(b);
