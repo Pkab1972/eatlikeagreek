@@ -238,10 +238,11 @@ html{background:#FFF4E8}
 .lcard,.card{grid-template-columns:50% 1fr}
 .ltype{font-size:12.5px}
 .ldish,.eat{font-size:12px}
+.in-tg .tg{display:none!important}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platform!=="unknown"){W.ready();W.expand();W.setHeaderColor("#1B1530");W.setBackgroundColor("#FFF4E8");if(W.setBottomBarColor)W.setBottomBarColor("#FFF4E8");}}catch(e){}
+try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platform!=="unknown"){W.ready();W.expand();document.documentElement.classList.add("in-tg");W.setHeaderColor("#1B1530");W.setBackgroundColor("#FFF4E8");if(W.setBottomBarColor)W.setBottomBarColor("#FFF4E8");}}catch(e){}
 </script>
 </head>
 <body>
