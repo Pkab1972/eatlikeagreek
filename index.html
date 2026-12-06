@@ -242,6 +242,7 @@ html{background:#FFF4E8}
 .motto{margin:0;font-size:17px;font-weight:800;font-style:italic;color:#D9F0A3;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .ath{border-left:0;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(236,243,214,.95))!important}
 .ath h3{color:#4E6B22}
+.bmotto{font-family:Georgia,"Noto Serif",serif;font-style:italic;font-size:11px;line-height:1.25;color:#4E6B22;max-width:190px;letter-spacing:.1px}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
@@ -249,7 +250,7 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
 </script>
 </head>
 <body>
-<div class="top"><div class="topIn"><span style="display:flex;align-items:center;gap:6px"><img src="img/logo.png?v=2" alt="" width="42" height="42" style="width:42px;height:42px;display:block;flex:none"><span class="brand">Eat Like Greek</span></span><select id="lang" aria-label="Language"></select></div></div>
+<div class="top"><div class="topIn"><span style="display:flex;align-items:center;gap:6px"><img src="img/logo.png?v=2" alt="" width="42" height="42" style="width:42px;height:42px;display:block;flex:none"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="brand">Eat Like Greek</span><span class="bmotto" data-t="motto"></span></span></span><select id="lang" aria-label="Language"></select></div></div>
 
 <section class="hero">
   <img src="hero.jpg" alt="Evening taverna in Athens with the Acropolis behind">
@@ -257,7 +258,6 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
     <h1 class="serif" data-t="title2"></h1>
     <span class="uline"></span>
     <p class="sub" data-t="sub2"></p>
-    <p class="motto" data-t="motto"></p>
     <div class="badges" id="badges"></div>
   </div></div>
 </section>
