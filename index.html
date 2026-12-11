@@ -242,6 +242,26 @@ html{background:#FFF4E8}
 .motto{margin:0;font-size:17px;font-weight:800;font-style:italic;color:#D9F0A3;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .ath{border-left:0;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(236,243,214,.95))!important}
 .ath h3{color:#4E6B22}
+.fbnote{font-size:11.5px;line-height:1.4;color:#6b6478;margin:10px 4px 0;text-align:center}
+.fbask{display:flex;align-items:center;gap:10px;justify-content:space-between;background:linear-gradient(135deg,#FFF7D6,#FFE9C7);border:1px solid #F3C77A;border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:700;color:#1B1530}
+.fbask button{flex:none;background:#C2410C;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px}
+.fbm{position:fixed;inset:0;z-index:60;background:rgba(27,21,48,.55);display:flex;align-items:flex-end;justify-content:center}
+.fbm.hide{display:none}
+.fbp{background:#FFF8F0;color:#1B1530;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.fbp h3{margin:0 30px 12px 0;font-size:20px}
+.fbx{float:right;background:none;border:0;font-size:26px;line-height:1;color:#1B1530;padding:0 4px}
+html[dir=rtl] .fbx{float:left}
+.fbr{background:#fff;border-radius:14px;padding:12px;margin:0 0 10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.fbn{font-weight:800;margin-bottom:8px}
+.fbb{display:flex;gap:8px;flex-wrap:wrap}
+.fbb button{border:1.5px solid #d9cfc4;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:#1B1530}
+.fbb button.on{background:#1B1530;border-color:#1B1530;color:#fff}
+.fbs{display:flex;gap:4px;margin-top:10px}
+.fbs button{background:none;border:0;font-size:30px;line-height:1;color:#d9cfc4;padding:0 2px}
+.fbs button.on{color:#F59E0B}
+.fbr textarea{width:100%;box-sizing:border-box;margin-top:10px;border:1.5px solid #d9cfc4;border-radius:10px;padding:8px;font:inherit;font-size:14px;min-height:54px;resize:vertical}
+.fbmore.hide{display:none}
+.fbok{font-size:17px;font-weight:700;text-align:center;padding:24px 8px}
 .bmotto{font-family:Georgia,"Noto Serif",serif;font-style:italic;font-size:11px;line-height:1.25;color:#4E6B22;max-width:190px;letter-spacing:.1px}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -269,6 +289,7 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
     <p class="demo hide" id="demoNote" data-t="demo"></p>
   </div>
 
+  <div id="fbAsk" class="fbask hide"><span id="fbAskTxt"></span><button type="button" id="fbAskBtn"></button></div>
   <div id="statusBox" class="status hide">
     <div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span id="untilTxt"></span></div>
     <button class="btn dl" id="dl" type="button" data-t="dl"></button>
@@ -290,6 +311,7 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
     <div class="price"><span class="amt">2,99 €</span><span class="acc" data-t="allAccess"></span></div>
     <button class="btn" id="unlock" type="button" data-t="cta2"></button>
     <div class="pkgqr" id="pkgQR"></div>
+    <p class="fbnote" id="fbNote"></p>
   </div>
 
   <div class="about">
@@ -306,6 +328,7 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
 </main>
 
 <div class="sticky" id="sticky"><button class="btn" id="unlock2" type="button"><span data-t="cta2"></span> · 2,99 €</button></div>
+<div class="fbm hide" id="fbm" role="dialog" aria-modal="true"><div class="fbp"><button class="fbx" type="button" id="fbx" aria-label="Close">×</button><div id="fbBody"></div></div></div>
 <div class="toast hide" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2678,6 +2701,7 @@ function render(){
   if(any&&until){document.getElementById('untilTxt').textContent=T('until')+' '+new Date(until*1000).toLocaleDateString(lang,{day:'numeric',month:'long'})}
   document.getElementById('listHead').textContent=all?T('listTitle'):T('taste');
   document.body.style.paddingBottom=all?'0':'';
+  fbAskRender();
 }
 // --- Πληρωμή ---
 async function api(path,body){
@@ -2692,7 +2716,7 @@ async function buy(item){
   }
   if(!CFG.api){toast(T('soon'));return}
   [btn1,btn2].forEach(b=>b.disabled=true);toast(T('loading'),20000);
-  try{const r=await api('/api/checkout',{item:String(item),lang,back:BASE});location.href=r.url}
+  try{const r=await api('/api/checkout',{item:String(item),lang,back:BASE,tg:(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)||''});location.href=r.url}
   catch(e){[btn1,btn2].forEach(b=>b.disabled=false);toast(T('soon'))}
 }
 async function refresh(){
@@ -2702,7 +2726,7 @@ async function refresh(){
   }catch(e){}
 }
 async function claim(sid){
-  try{const r=await api('/api/claim',{sid});const toks=loadTokens();toks.push({t:r.token,exp:r.exp});saveTokens(toks);toast(T('paidOk'),5000)}
+  try{const r=await api('/api/claim',{sid});const toks=loadTokens();toks.push({t:r.token,exp:r.exp});saveTokens(toks);if(r.fb){const l=loadFb().filter(x=>x.t!==r.fb);l.push({t:r.fb,at:r.at||Math.floor(Date.now()/1000),done:false});saveFb(l)}toast(T('paidOk'),5000)}
   catch(e){toast(T('err'))}
   history.replaceState(null,'',BASE+'?lang='+lang);
   await refresh();
@@ -2713,6 +2737,47 @@ function download(){
   (async()=>{try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:'eat-like-a-greek.txt',data:txt});return}}catch(e){}
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='eat-like-a-greek.txt';document.body.appendChild(a);a.click();a.remove()})();
 }
+// --- Feedback ---
+const FB={"el": ["Πώς ήταν; Πες μας σε 30 δευτερόλεπτα", "Βαθμολόγησε", "Πώς ήταν το φαγητό;", "Πήγα", "Όχι ακόμα", "Θες να μας πεις κάτι; (προαιρετικό)", "Αποστολή", "Ευχαριστούμε! Η απάντησή σου κρατάει τον οδηγό τίμιο.", "Μετά την αγορά θα σου στείλουμε μία σύντομη ερώτηση για την εμπειρία σου.", "Ο σύνδεσμος έληξε.", "Απάντησε για τουλάχιστον ένα μαγαζί."], "en": ["How was it? Tell us in 30 seconds", "Rate", "How was the food?", "I went", "Not yet", "Anything to tell us? (optional)", "Send", "Thank you! Your answer keeps the guide honest.", "After you buy, we'll send you one short question about your experience.", "This link has expired.", "Answer for at least one place."], "de": ["Wie war's? Sag es uns in 30 Sekunden", "Bewerten", "Wie war das Essen?", "War dort", "Noch nicht", "Möchtest du uns etwas sagen? (optional)", "Senden", "Danke! Deine Antwort hält den Guide ehrlich.", "Nach dem Kauf schicken wir dir eine kurze Frage zu deiner Erfahrung.", "Dieser Link ist abgelaufen.", "Beantworte mindestens ein Lokal."], "fr": ["C'était comment ? Dis-le-nous en 30 secondes", "Noter", "C'était bon ?", "J'y suis allé", "Pas encore", "Un mot pour nous ? (facultatif)", "Envoyer", "Merci ! Ta réponse garde le guide honnête.", "Après ton achat, nous t'enverrons une courte question sur ton expérience.", "Ce lien a expiré.", "Réponds pour au moins une adresse."], "it": ["Com'è andata? Diccelo in 30 secondi", "Valuta", "Com'era il cibo?", "Ci sono stato", "Non ancora", "Vuoi dirci qualcosa? (facoltativo)", "Invia", "Grazie! La tua risposta mantiene la guida onesta.", "Dopo l'acquisto ti invieremo una breve domanda sulla tua esperienza.", "Questo link è scaduto.", "Rispondi per almeno un locale."], "es": ["¿Qué tal? Cuéntanoslo en 30 segundos", "Valorar", "¿Qué tal la comida?", "Fui", "Todavía no", "¿Algo que contarnos? (opcional)", "Enviar", "¡Gracias! Tu respuesta mantiene la guía honesta.", "Tras la compra te enviaremos una breve pregunta sobre tu experiencia.", "Este enlace ha caducado.", "Responde al menos un sitio."], "nl": ["Hoe was het? Vertel het ons in 30 seconden", "Beoordelen", "Hoe was het eten?", "Ben geweest", "Nog niet", "Wil je ons iets vertellen? (optioneel)", "Versturen", "Bedankt! Jouw antwoord houdt de gids eerlijk.", "Na je aankoop sturen we je één korte vraag over je ervaring.", "Deze link is verlopen.", "Beantwoord minstens één plek."], "pt": ["Como foi? Conta-nos em 30 segundos", "Avaliar", "Como estava a comida?", "Fui", "Ainda não", "Queres dizer-nos algo? (opcional)", "Enviar", "Obrigado! A tua resposta mantém o guia honesto.", "Depois da compra, enviamos-te uma pergunta curta sobre a tua experiência.", "Este link expirou.", "Responde a pelo menos um sítio."], "zh": ["感觉如何？花30秒告诉我们", "评分", "饭菜怎么样？", "去过了", "还没去", "想对我们说点什么吗？（可选）", "发送", "谢谢！你的回答让这份指南保持真实。", "购买后，我们会发给你一个关于体验的简短问题。", "此链接已过期。", "请至少回答一家。"], "ja": ["どうでしたか？30秒で教えてください", "評価する", "料理はどうでしたか？", "行った", "まだ", "ひとことあれば（任意）", "送信", "ありがとう！あなたの回答がガイドを正直に保ちます。", "ご購入後、体験についての短い質問を1つお送りします。", "このリンクは期限切れです。", "少なくとも1軒に回答してください。"], "he": ["איך היה? ספרו לנו ב־30 שניות", "דרגו", "איך היה האוכל?", "הייתי", "עוד לא", "רוצים לספר לנו משהו? (לא חובה)", "שליחה", "תודה! התשובה שלכם שומרת על המדריך הוגן.", "אחרי הרכישה נשלח לכם שאלה קצרה אחת על החוויה.", "הקישור פג תוקף.", "ענו לפחות על מקום אחד."], "ar": ["كيف كانت التجربة؟ أخبرنا في 30 ثانية", "قيّم", "كيف كان الطعام؟", "ذهبت", "ليس بعد", "هل تريد أن تقول لنا شيئًا؟ (اختياري)", "إرسال", "شكرًا! إجابتك تُبقي الدليل صادقًا.", "بعد الشراء سنرسل لك سؤالًا قصيرًا واحدًا عن تجربتك.", "انتهت صلاحية هذا الرابط.", "أجب عن مكان واحد على الأقل."]};
+const F=i=>(FB[lang]||FB.en)[i];
+function loadFb(){try{return JSON.parse(store('elag-fb')||'[]')}catch(e){return []}}
+function saveFb(a){store('elag-fb',JSON.stringify(a))}
+function fbAskRender(){
+  document.getElementById('fbNote').textContent=F(8);
+  const due=loadFb().find(x=>!x.done&&x.at*1000+86400000<Date.now()&&x.at*1000+30*86400000>Date.now());
+  const box=document.getElementById('fbAsk');box.classList.toggle('hide',!due);
+  if(due){document.getElementById('fbAskTxt').textContent=F(0);const b=document.getElementById('fbAskBtn');b.textContent='⭐ '+F(1);b.onclick=()=>fbOpen(due.t)}
+}
+let fbState=null;
+async function fbOpen(t){
+  const m=document.getElementById('fbm'),body=document.getElementById('fbBody');
+  m.classList.remove('hide');body.innerHTML='<p class="fbok">…</p>';
+  let d;try{d=await api('/api/fb/get',{t})}catch(e){body.innerHTML=`<p class="fbok">${esc(F(9))}</p>`;return}
+  fbState={t,ans:{}};
+  d.shops.forEach(p=>{const a=d.answers[String(p.id)]||{};fbState.ans[p.id]={went:a.went??null,stars:a.stars||0,comment:a.comment||''}});
+  body.innerHTML=`<h3>${esc(F(2))}</h3>`+d.shops.map(p=>{const a=fbState.ans[p.id];const st=[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" class="${n<=a.stars?'on':''}" aria-label="${n}">★</button>`).join('');
+    return `<div class="fbr" data-id="${p.id}"><div class="fbn">${esc(p.name)}${isEl()?'':` <span style="font-weight:400;color:#6b6478">· ${esc(p.latin)}</span>`}</div>
+    <div class="fbb"><button type="button" data-w="1" class="${a.went===true?'on':''}">✓ ${esc(F(3))}</button><button type="button" data-w="0" class="${a.went===false?'on':''}">${esc(F(4))}</button></div>
+    <div class="fbmore${a.went===true?'':' hide'}"><div class="fbs">${st}</div><textarea maxlength="600" placeholder="${esc(F(5))}">${esc(a.comment)}</textarea></div></div>`}).join('')+
+    `<button class="btn" type="button" id="fbSend">${esc(F(6))}</button>`;
+  body.querySelectorAll('.fbr').forEach(r=>{const id=r.dataset.id,a=fbState.ans[id];
+    r.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{a.went=b.dataset.w==='1';r.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));r.querySelector('.fbmore').classList.toggle('hide',!a.went)});
+    r.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{a.stars=+b.dataset.s;r.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',+x.dataset.s<=a.stars))});
+    r.querySelector('textarea').oninput=e=>a.comment=e.target.value;});
+  document.getElementById('fbSend').onclick=fbSend;
+}
+async function fbSend(){
+  const answers=Object.entries(fbState.ans).filter(([k,a])=>a.went!==null).map(([k,a])=>({id:String(k),went:a.went,stars:a.went&&a.stars?a.stars:null,comment:a.went?a.comment:''}));
+  if(!answers.length){toast(F(10));return}
+  const b=document.getElementById('fbSend');b.disabled=true;
+  try{await api('/api/fb/save',{t:fbState.t,answers});
+    const l=loadFb();l.forEach(x=>{if(x.t===fbState.t)x.done=true});saveFb(l);
+    document.getElementById('fbBody').innerHTML=`<p class="fbok">🙏 ${esc(F(7))}</p>`;fbAskRender();
+    try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback)Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}
+  }catch(e){b.disabled=false;toast(T('err'))}
+}
+document.getElementById('fbx').onclick=()=>document.getElementById('fbm').classList.add('hide');
+document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')e.currentTarget.classList.add('hide')});
 const sel=document.getElementById('lang');
 sel.innerHTML=LANGS.map(c=>`<option value="${c}">${LBL[c]}</option>`).join('');
 const btn1=document.getElementById('unlock'),btn2=document.getElementById('unlock2'),sticky=document.getElementById('sticky');
@@ -2727,6 +2792,7 @@ document.getElementById('dl').addEventListener('click',download);
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LI(h)>=0){lang=h;render()}else{const m=h.match(/^buy-(\w+)$/);if(m)buy(m[1])}});
 render();
 (async()=>{
+  const fbt=params.get('fb');if(fbt){history.replaceState(null,'',BASE+'?lang='+lang);if(!CFG.demo)fbOpen(fbt)}
   const sid=params.get('sid');if(sid){await claim(sid);return}
   const k=params.get('k');if(k){try{const pl=JSON.parse(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));const toks=loadTokens().filter(x=>x.t!==k);toks.push({t:k,exp:pl.exp});saveTokens(toks)}catch(e){}history.replaceState(null,'',BASE+'?lang='+lang)}
   await refresh();
