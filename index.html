@@ -2673,11 +2673,12 @@ const PHOTOS={"6":"img/6.jpg?v=1796331249","14":"img/14.jpg?v=1796331250","9":"i
 const PHL={"el": "Ενδεικτική φωτογραφία", "en": "Indicative photo", "de": "Beispielfoto", "fr": "Photo indicative", "it": "Foto indicativa", "es": "Foto orientativa", "nl": "Voorbeeldfoto", "pt": "Foto ilustrativa", "zh": "示意图片", "ja": "イメージ写真", "he": "תמונה להמחשה", "ar": "صورة توضيحية"};
 const PH=s=>PHOTOS[s.id]?`<span class="cbg" style="background-image:url('${PHOTOS[s.id]}')"></span><div class="phw"><img class="ph" src="${PHOTOS[s.id]}" alt="" loading="lazy"><span class="phl">${esc(PHL[lang]||PHL.en)}</span></div>`:'';
 function card(s,p,free){
-  return `<article class="card${free?' free':''}">${PH(s)}<div class="cbody"><div class="row"><span class="cat">${esc(free?T('free'):TY(s))}</span>${sc(s.r)}</div>
-  <span class="cname">${esc(p.name)}</span>${isEl()?'':`<span class="latin">${esc(p.latin)}</span>`}
-  <span class="meta">${esc(isEl()?p.area_el:p.area)}</span>${DS(s)}
+  // Χωρίς όνομα/διεύθυνση στην κάρτα: ένα screenshot δεν λέει πού είναι το μαγαζί. Το «Πήγαινε εκεί» ανοίγει το Google Maps.
+  const href=CFG.demo?maps(p):(p.go||'#');
+  return `<article class="card${free?' free':''}">${PH(s)}<div class="cbody"><div class="row"><span class="cat">${esc(TY(s))}</span>${sc(s.r)}</div>
+  ${DS(s)}
   <span class="eat"><b>${esc(T('eat'))}</b> ${esc(DI(s))}</span>${NO(s)}
-  <a class="go" href="${maps(p)}" target="_blank" rel="noopener">${PIN}${esc(T('go'))}</a></div></article>`;
+  <a class="go" href="${href}" target="_blank" rel="noopener">${PIN}${esc(T('go'))}</a></div></article>`;
 }
 function lcard(s){
   return `<article class="lcard" id="shop-${s.id}">${PH(s)}<div class="lbody"><div class="row"><span class="ltype"><span class="lk2">${LOCK}</span>${esc(TY(s))}</span>${sc(s.r)}</div>
@@ -2720,7 +2721,7 @@ async function buy(item){
   catch(e){[btn1,btn2].forEach(b=>b.disabled=false);toast(T('soon'))}
 }
 async function refresh(){
-  const toks=loadTokens();if(!toks.length||!CFG.api)return;
+  refresh._t=Date.now();const toks=loadTokens();if(!toks.length||!CFG.api)return;
   try{const r=await api('/api/unlock',{tokens:toks.map(x=>x.t),dev:devId()});
     all=!!r.all;until=r.until||0;(r.shops||[]).forEach(p=>open[p.id]=p);render();
   }catch(e){}
@@ -2750,7 +2751,7 @@ async function fbOpen(t){
   fbState={t,ans:{}};
   d.shops.forEach(p=>{const a=d.answers[String(p.id)]||{};fbState.ans[p.id]={went:a.went??null,stars:a.stars||0,comment:a.comment||''}});
   body.innerHTML=`<h3>${esc(F(2))}</h3>`+d.shops.map(p=>{const a=fbState.ans[p.id];const st=[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" class="${n<=a.stars?'on':''}" aria-label="${n}">★</button>`).join('');
-    return `<div class="fbr" data-id="${p.id}"><div class="fbn">${esc(p.name)}${isEl()?'':` <span style="font-weight:400;color:#6b6478">· ${esc(p.latin)}</span>`}</div>
+    return `<div class="fbr" data-id="${p.id}"><div class="fbn">${(()=>{const x=SHOPS.find(z=>String(z.id)===String(p.id));return x?esc(TY(x))+' <span style="font-weight:400;color:#6b6478">· '+esc(DI(x))+'</span>':''})()}</div>
     <div class="fbb"><button type="button" data-w="1" class="${a.went===true?'on':''}">✓ ${esc(F(3))}</button><button type="button" data-w="0" class="${a.went===false?'on':''}">${esc(F(4))}</button></div>
     <div class="fbmore${a.went===true?'':' hide'}"><div class="fbs">${st}</div><textarea maxlength="600" placeholder="${esc(F(5))}">${esc(a.comment)}</textarea></div></div>`}).join('')+
     `<button class="btn" type="button" id="fbSend">${esc(F(6))}</button>`;
@@ -2784,6 +2785,8 @@ btn1.addEventListener('click',()=>buy('all'));btn2.addEventListener('click',()=>
 document.getElementById('lockedList').addEventListener('click',e=>{const b=e.target.closest('.open1');if(b)buy(b.dataset.id)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LI(h)>=0){lang=h;render()}else{const m=h.match(/^buy-(\w+)$/);if(m)buy(m[1])}});
 render();
+setInterval(()=>{if(!document.hidden)refresh()},30*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(refresh._t||0)>20*60*1000)refresh()});
 (async()=>{
   const fbt=params.get('fb');if(fbt){history.replaceState(null,'',BASE+'?lang='+lang);if(!CFG.demo)fbOpen(fbt)}
   const sid=params.get('sid');if(sid){await claim(sid);return}
