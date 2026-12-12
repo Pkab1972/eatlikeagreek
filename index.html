@@ -268,6 +268,9 @@ html[dir=rtl] .fbx{float:left}
 #cmGo:disabled{opacity:.45}
 .co{font-size:11.5px;line-height:1.45;color:var(--mut)}
 .co a{color:inherit}
+.rlink{display:block;margin:10px auto 0;background:none;border:0;color:inherit;opacity:.85;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+.rin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1.5px solid #d9cfc4;border-radius:12px;margin:8px 0 12px}
+.rmsg{font-size:14.5px;line-height:1.45;margin:4px 0 10px}
 .bmotto{font-family:Georgia,"Noto Serif",serif;font-style:italic;font-size:11px;line-height:1.25;color:#4E6B22;max-width:190px;letter-spacing:.1px}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -293,6 +296,7 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
     <div class="price"><span class="amt">0,99 €</span><span class="acc" data-t="oneAccess"></span></div>
     <button class="btn" id="seeBtn" type="button" data-t="seeShops"></button>
     <p class="demo hide" id="demoNote" data-t="demo"></p>
+    <button type="button" class="rlink rbtn"></button>
   </div>
 
   <div id="fbAsk" class="fbask hide"><span id="fbAskTxt"></span><button type="button" id="fbAskBtn"></button></div>
@@ -317,6 +321,7 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
     <button class="btn" id="unlock" type="button" data-t="cta2"></button>
     <div class="pkgqr" id="pkgQR"></div>
     <p class="fbnote" id="fbNote"></p>
+    <button type="button" class="rlink rbtn"></button>
   </div>
 
   <div class="about">
@@ -337,6 +342,8 @@ try{var W=window.Telegram&&Telegram.WebApp;if(W&&W.initData!==undefined&&W.platf
 <div class="fbm hide" id="cm" role="dialog" aria-modal="true"><div class="fbp"><button class="fbx" type="button" id="cmx" aria-label="Close">×</button><h3 id="cmT" style="margin-top:4px">💳</h3>
 <label class="cons"><input type="checkbox" id="cmChk"><span><span id="cmTxt"></span> <a id="cmLink" href="legal.html" target="_blank" rel="noopener"></a>.</span></label>
 <button class="btn" type="button" id="cmGo" disabled></button></div></div>
+<div class="fbm hide" id="rm" role="dialog" aria-modal="true"><div class="fbp"><button class="fbx" type="button" id="rmx" aria-label="Close">×</button><h3 id="rmT"></h3>
+<p class="rmsg" id="rmD"></p><input class="rin" id="rmE" type="email" inputmode="email" autocomplete="email"><button class="btn" type="button" id="rmGo"></button><p class="rmsg hide" id="rmOk" style="margin-top:12px;font-weight:700"></p></div></div>
 <div class="fbm hide" id="fbm" role="dialog" aria-modal="true"><div class="fbp"><button class="fbx" type="button" id="fbx" aria-label="Close">×</button><div id="fbBody"></div></div></div>
 <div class="toast hide" id="toast" role="status" aria-live="polite"></div>
 
@@ -2712,7 +2719,7 @@ function render(){
   if(any&&until){document.getElementById('untilTxt').textContent=T('until')+' '+new Date(until*1000).toLocaleDateString(lang,{day:'numeric',month:'long'})}
   document.getElementById('listHead').textContent=all?T('listTitle'):T('taste');
   document.body.style.paddingBottom=all?'0':'';
-  fbAskRender();legalRender();
+  fbAskRender();legalRender();restoreRender();
 }
 // --- Πληρωμή ---
 async function api(path,body){
@@ -2737,11 +2744,12 @@ async function refresh(){
   refresh._t=Date.now();const toks=loadTokens();if(!toks.length||!CFG.api)return;
   try{const r=await api('/api/unlock',{tokens:toks.map(x=>x.t),dev:devId()});
     all=!!r.all;until=r.until||0;(r.shops||[]).forEach(p=>open[p.id]=p);render();
+    if(r.kicked&&!refresh._k){refresh._k=1;toast(R(6),9000)}
   }catch(e){}
 }
 async function claim(sid){
   try{const r=await api('/api/claim',{sid,dev:devId()});const toks=loadTokens();toks.push({t:r.token,exp:r.exp});saveTokens(toks);if(r.fb){const l=loadFb().filter(x=>x.t!==r.fb);l.push({t:r.fb,at:r.at||Math.floor(Date.now()/1000),done:false});saveFb(l)}toast(T('paidOk'),5000)}
-  catch(e){toast(String(e.message).includes('409')?F(11):T('err'),7000)}
+  catch(e){toast(String(e.message).includes('409')?R(7):T('err'),9000)}
   history.replaceState(null,'',BASE+'?lang='+lang);
   await refresh();
 }
@@ -2805,6 +2813,26 @@ document.getElementById('cmChk').onchange=e=>document.getElementById('cmGo').dis
 document.getElementById('cmx').onclick=()=>document.getElementById('cm').classList.add('hide');
 document.getElementById('cm').addEventListener('click',e=>{if(e.target.id==='cm')e.currentTarget.classList.add('hide')});
 document.getElementById('cmGo').onclick=()=>{if(!document.getElementById('cmChk').checked)return;document.getElementById('cm').classList.add('hide');checkout(cmItem)};
+// --- «Έχω ήδη πληρώσει»: επαναφορά με email / Telegram ---
+const RS={"el": ["Έχω ήδη πληρώσει", "Επαναφορά πρόσβασης", "Γράψε το email που έδωσες στην πληρωμή. Θα σου στείλουμε link για να ανοίξεις τον οδηγό σε αυτή τη συσκευή.", "το email σου", "Στείλε μου link", "Αν υπάρχει αγορά με αυτό το email, σου στείλαμε link (ισχύει 30 λεπτά). Κοίτα και στα Ανεπιθύμητα.", "Ο οδηγός άνοιξε σε άλλη συσκευή και έκλεισε εδώ. Πάτα «Έχω ήδη πληρώσει» για να τον ξανανοίξεις.", "Αυτή η αγορά έχει ενεργοποιηθεί σε πολλές συσκευές. Γράψε μας στο info@eatlikegreek.com.", "Το link έληξε. Ζήτησε καινούριο από το «Έχω ήδη πληρώσει»."], "en": ["I've already paid", "Restore access", "Enter the email you used to pay. We'll send you a link to open the guide on this device.", "your email", "Send me a link", "If there's a purchase with this email, we've sent a link (valid for 30 minutes). Check your spam folder too.", "The guide was opened on another device and closed here. Tap “I've already paid” to open it again.", "This purchase has been activated on too many devices. Write to us at info@eatlikegreek.com.", "This link has expired. Request a new one via “I've already paid”."], "de": ["Ich habe schon bezahlt", "Zugang wiederherstellen", "Gib die E-Mail ein, mit der du bezahlt hast. Wir schicken dir einen Link, um den Guide auf diesem Gerät zu öffnen.", "deine E-Mail", "Link senden", "Falls es einen Kauf mit dieser E-Mail gibt, haben wir dir einen Link geschickt (30 Minuten gültig). Schau auch im Spam nach.", "Der Guide wurde auf einem anderen Gerät geöffnet und hier geschlossen. Tippe auf „Ich habe schon bezahlt“, um ihn wieder zu öffnen.", "Dieser Kauf wurde auf zu vielen Geräten aktiviert. Schreib uns an info@eatlikegreek.com.", "Dieser Link ist abgelaufen. Fordere über „Ich habe schon bezahlt“ einen neuen an."], "fr": ["J'ai déjà payé", "Récupérer l'accès", "Saisis l'e-mail utilisé pour payer. Nous t'enverrons un lien pour ouvrir le guide sur cet appareil.", "ton e-mail", "Envoyer le lien", "S'il existe un achat avec cet e-mail, nous t'avons envoyé un lien (valable 30 minutes). Vérifie aussi tes spams.", "Le guide a été ouvert sur un autre appareil et fermé ici. Appuie sur « J'ai déjà payé » pour le rouvrir.", "Cet achat a été activé sur trop d'appareils. Écris-nous à info@eatlikegreek.com.", "Ce lien a expiré. Demandes-en un nouveau via « J'ai déjà payé »."], "it": ["Ho già pagato", "Ripristina l'accesso", "Inserisci l'email usata per pagare. Ti invieremo un link per aprire la guida su questo dispositivo.", "la tua email", "Inviami il link", "Se c'è un acquisto con questa email, ti abbiamo inviato un link (valido 30 minuti). Controlla anche lo spam.", "La guida è stata aperta su un altro dispositivo ed è stata chiusa qui. Tocca «Ho già pagato» per riaprirla.", "Questo acquisto è stato attivato su troppi dispositivi. Scrivici a info@eatlikegreek.com.", "Questo link è scaduto. Richiedine uno nuovo da «Ho già pagato»."], "es": ["Ya he pagado", "Recuperar acceso", "Escribe el email con el que pagaste. Te enviaremos un enlace para abrir la guía en este dispositivo.", "tu email", "Envíame el enlace", "Si hay una compra con este email, te hemos enviado un enlace (válido 30 minutos). Revisa también el spam.", "La guía se abrió en otro dispositivo y se cerró aquí. Pulsa «Ya he pagado» para volver a abrirla.", "Esta compra se ha activado en demasiados dispositivos. Escríbenos a info@eatlikegreek.com.", "Este enlace ha caducado. Pide uno nuevo desde «Ya he pagado»."], "nl": ["Ik heb al betaald", "Toegang herstellen", "Vul het e-mailadres in waarmee je betaalde. We sturen je een link om de gids op dit apparaat te openen.", "je e-mail", "Stuur mij een link", "Als er een aankoop met dit e-mailadres is, hebben we een link gestuurd (30 minuten geldig). Kijk ook in je spam.", "De gids is op een ander apparaat geopend en hier gesloten. Tik op ‘Ik heb al betaald’ om hem opnieuw te openen.", "Deze aankoop is op te veel apparaten geactiveerd. Mail ons op info@eatlikegreek.com.", "Deze link is verlopen. Vraag een nieuwe aan via ‘Ik heb al betaald’."], "pt": ["Já paguei", "Recuperar acesso", "Escreve o email com que pagaste. Enviamos-te um link para abrir o guia neste dispositivo.", "o teu email", "Enviar link", "Se houver uma compra com este email, enviámos-te um link (válido 30 minutos). Verifica também o spam.", "O guia foi aberto noutro dispositivo e fechado aqui. Toca em «Já paguei» para o voltar a abrir.", "Esta compra foi ativada em demasiados dispositivos. Escreve-nos para info@eatlikegreek.com.", "Este link expirou. Pede um novo em «Já paguei»."], "zh": ["我已付款", "恢复访问", "输入你付款时使用的邮箱。我们会发送一个链接，让你在此设备上打开指南。", "你的邮箱", "发送链接", "如果该邮箱有购买记录，我们已发送链接（30 分钟内有效）。也请查看垃圾邮件。", "指南已在另一台设备上打开，此处已关闭。点击“我已付款”重新打开。", "此购买已在过多设备上启用。请发邮件至 info@eatlikegreek.com。", "此链接已过期。请通过“我已付款”重新获取。"], "ja": ["支払い済みの方", "アクセスを復元", "お支払い時のメールアドレスを入力してください。この端末でガイドを開くリンクをお送りします。", "メールアドレス", "リンクを送信", "このメールアドレスでの購入がある場合、リンクをお送りしました（30分間有効）。迷惑メールもご確認ください。", "ガイドが別の端末で開かれたため、この端末では閉じられました。「支払い済みの方」から再度開いてください。", "この購入は多くの端末で有効化されています。info@eatlikegreek.com までご連絡ください。", "このリンクは期限切れです。「支払い済みの方」から新しいリンクを請求してください。"], "he": ["כבר שילמתי", "שחזור גישה", "הזינו את המייל שבו השתמשתם בתשלום. נשלח לכם קישור לפתיחת המדריך במכשיר הזה.", "המייל שלכם", "שלחו לי קישור", "אם יש רכישה עם המייל הזה, שלחנו קישור (תקף ל־30 דקות). בדקו גם בספאם.", "המדריך נפתח במכשיר אחר ונסגר כאן. לחצו על „כבר שילמתי” כדי לפתוח אותו שוב.", "הרכישה הזו הופעלה ביותר מדי מכשירים. כתבו לנו: info@eatlikegreek.com.", "הקישור פג תוקף. בקשו חדש דרך „כבר שילמתי”."], "ar": ["لقد دفعت بالفعل", "استعادة الوصول", "أدخل البريد الذي استخدمته للدفع. سنرسل لك رابطًا لفتح الدليل على هذا الجهاز.", "بريدك الإلكتروني", "أرسل لي الرابط", "إذا كان هناك شراء بهذا البريد، فقد أرسلنا رابطًا (صالح 30 دقيقة). تحقق أيضًا من البريد غير المرغوب فيه.", "فُتح الدليل على جهاز آخر وأُغلق هنا. اضغط «لقد دفعت بالفعل» لفتحه مجددًا.", "تم تفعيل هذا الشراء على أجهزة كثيرة. راسلنا على info@eatlikegreek.com.", "انتهت صلاحية هذا الرابط. اطلب رابطًا جديدًا من «لقد دفعت بالفعل»."]};
+const R=i=>(RS[lang]||RS.en)[i];
+function addAccess(list){const toks=loadTokens(),l=loadFb();
+  (list||[]).forEach(r=>{if(!toks.some(x=>x.t===r.token))toks.push({t:r.token,exp:r.exp});
+    if(r.fb&&!l.some(x=>x.t===r.fb))l.push({t:r.fb,at:r.at||Math.floor(Date.now()/1000),done:false})});
+  saveTokens(toks);saveFb(l)}
+function restoreRender(){document.querySelectorAll('.rbtn').forEach(b=>{b.textContent=R(0);b.classList.toggle('hide',!!all||!CFG.api)})}
+function restoreOpen(){document.getElementById('rmT').textContent=R(1);document.getElementById('rmD').textContent=R(2);
+  const e=document.getElementById('rmE');e.placeholder=R(3);const g=document.getElementById('rmGo');g.textContent=R(4);g.disabled=false;
+  document.getElementById('rmOk').classList.add('hide');document.getElementById('rm').classList.remove('hide');setTimeout(()=>e.focus(),50)}
+document.addEventListener('click',e=>{if(e.target.closest('.rbtn'))restoreOpen()});
+document.getElementById('rmx').onclick=()=>document.getElementById('rm').classList.add('hide');
+document.getElementById('rm').addEventListener('click',e=>{if(e.target.id==='rm')e.currentTarget.classList.add('hide')});
+document.getElementById('rmGo').onclick=async()=>{const em=document.getElementById('rmE').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById('rmE').focus();return}
+  const g=document.getElementById('rmGo');g.disabled=true;try{await api('/api/restore',{email:em,lang})}catch(e){}
+  const ok=document.getElementById('rmOk');ok.textContent='✉️ '+R(5);ok.classList.remove('hide')};
+async function redeem(body){try{const r=await api('/api/redeem',Object.assign({dev:devId()},body));
+  if(r.tokens&&r.tokens.length){addAccess(r.tokens);if(body.t)toast(T('paidOk'),5000);return true}
+  if(r.limit)toast(R(7),9000);}catch(e){if(body.t)toast(String(e.message).includes('410')?R(8):T('err'),8000)}return false}
 const sel=document.getElementById('lang');
 sel.innerHTML=LANGS.map(c=>`<option value="${c}">${LBL[c]}</option>`).join('');
 const btn1=document.getElementById('unlock'),btn2=document.getElementById('unlock2'),sticky=document.getElementById('sticky');
@@ -2822,6 +2850,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 (async()=>{
   const fbt=params.get('fb');if(fbt){history.replaceState(null,'',BASE+'?lang='+lang);if(!CFG.demo)fbOpen(fbt)}
   const sid=params.get('sid');if(sid){await claim(sid);return}
+  const rt=params.get('r');if(rt){history.replaceState(null,'',BASE+'?lang='+lang);if(!CFG.demo){await redeem({t:rt});await refresh();return}}
+  const tgi=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData;
+  if(tgi&&CFG.api&&!CFG.demo&&!loadTokens().some(x=>x.exp*1000>Date.now()))await redeem({tg:tgi});
   const k=params.get('k');if(k){try{const pl=JSON.parse(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));const toks=loadTokens().filter(x=>x.t!==k);toks.push({t:k,exp:pl.exp});saveTokens(toks)}catch(e){}history.replaceState(null,'',BASE+'?lang='+lang)}
   await refresh();
   const b=params.get('buy')||(location.hash.match(/^#buy-(\w+)$/)||[])[1];
